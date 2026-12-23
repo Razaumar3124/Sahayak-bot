@@ -1,0 +1,107 @@
+"""Calls the REAL Azure OpenAI deployment with the settings from .env, and costs a few cents at most.
+
+Skipped unless you ask for it. PowerShell: $env:RUN_LIVE_LLM_TESTS = "1"; uv run pytest tests/integration/test_azure_live.py -v
+Tool results are fixed sample data, so the database is not used.
+"""
+
+import asyncio
+import json
+import os
+import re
+
+import pytest
+from langchain_core.messages import ToolMessage
+from langgraph.checkpoint.memory import InMemorySaver
+
+from app import logger
+from app.agents.scheme_agent import SchemeAgent, create_model
+from app.config import settings
+from app.tools.definitions import TOOLS
+from app.tools.toolset import ToolResults, Toolset
+from app.workflows.chat import ChatService
+from app.workflows.graph import build_graph
+
+pytestmark = pytest.mark.skipif(os.environ.get('RUN_LIVE_LLM_TESTS') != '1', reason='RUN_LIVE_LLM_TESTS is not 1')
+
+URL = 'https://example.gov.in/pmegp'
+SEARCH = {'schemes': [{
+    'id': 203, 'name': "Prime Minister's Employment Generation Programme (PMEGP)", 'level': 'central',
+    'summary': 'Subsidy on bank loans for new small businesses.', 'eligibility': {'status': 'incomplete', 'ask_user': ['category']},
+}]}
+DETAILS = {'schemes': [{
+    'id': 203, 'name': 'PMEGP', 'eligibility': {'criteria': 'Age above 18.'}, 'benefits': 'Subsidy of 15 to 35 percent.',
+    'documents': ['Aadhaar card', 'Project report'], 'application': {'steps': ['Apply on the official website.']},
+}]}
+
+
+class SampleToolset(Toolset):
+    """Real profile handling, fixed search results, and a record of the calls."""
+
+    def __init__(self):
+        super().__init__(None, None)
+        self.calls = []
+
+    async def run(self, calls, profile, language):
+        self.calls += [(call['name'], call['args']) for call in calls]
+        for call in calls:
+            TOOLS[call['name']].model_validate(call['args'])  # The model must follow the schemas.
+        updates = [call for call in calls if call['name'] == 'update_user_profile']
+        results = await super().run(updates, profile, language)
+        for call in calls:
+            if call not in updates:
+                content = SEARCH if call['name'] == 'search_schemes' else DETAILS
+                results.messages.append(ToolMessage(json.dumps(content), tool_call_id=call['id']))
+        return ToolResults(results.messages, results.profile, {'203': {'name': 'PMEGP', 'url': URL}})
+
+
+def converse(*questions):
+    async def run():
+        toolset = SampleToolset()
+        chat = ChatService(build_graph(SchemeAgent(create_model(settings())), toolset, InMemorySaver()), 90)
+        session_id = await chat.create()
+        turns = []
+        for question in questions:
+            toolset.calls = []
+            answer = await chat.send(session_id, question)
+            turns.append((answer, toolset.calls))
+        return turns, (await chat.history(session_id))['profile']
+
+    usage = logger.TokenUsage()
+    token = logger._usage.set(usage)
+    try:
+        return *asyncio.run(run()), usage
+    finally:
+        logger._usage.reset(token)
+
+
+@pytest.mark.parametrize('question,script', [
+    ('I am a 30 year old woman in Pune. Which schemes can help me start a business?', r'[A-Za-z]'),
+    ('मी पुण्यातील ३० वर्षांची महिला आहे. व्यवसायासाठी कोणती योजना आहे?', r'[\u0900-\u097F]'),
+    ('Mi Punyatil 30 varshanchi mahila aahe. Business sathi konti yojana aahe?', r'[A-Za-z]'),
+])
+def test_recommendation(question, script):
+    ((answer, calls),), profile, usage = converse(question)
+    names = [name for name, _ in calls]
+    assert 'search_schemes' in names and 'update_user_profile' in names
+    search = next(args for name, args in calls if name == 'search_schemes')
+    assert search['query'].isascii() and search.get('personalized') is True
+    # On failure, `calls` shows whether the model left a fact out or sent a value that was refused.
+    expected = {'age': 30, 'district': 'Pune', 'gender': 'female'}
+    assert {name: profile.get(name) for name in expected} == expected, calls
+    assert [source['scheme_id'] for source in answer['sources']] == [203]
+    assert len(re.findall(script, answer['reply'])) > 40
+    if script == r'[A-Za-z]':
+        assert not re.search(r'[\u0900-\u097F]', answer['reply'])
+    assert usage.calls >= 2 and usage.total == usage.input + usage.output > 0
+
+
+def test_follow_up_uses_the_earlier_scheme():
+    (_, (answer, calls)), _, _ = converse('Tell me about PMEGP', 'What documents do I need for it?')
+    details = next(args for name, args in calls if name == 'get_scheme_details')
+    assert details['scheme_ids'] == [203] and 'documents' in details['sections']
+    assert 'aadhaar' in answer['reply'].lower()
+
+
+def test_unrelated_question_needs_no_tools():
+    ((answer, calls),), _, _ = converse('Write a poem about cricket')
+    assert calls == [] and answer['sources'] == []
