@@ -2,6 +2,7 @@
 
 from typing import Any
 
+from app.config import SEARCH_TEXT_LIMIT
 from app.tools.eligibility import check_eligibility, describe
 
 MAX_LINKS = 5
@@ -14,17 +15,28 @@ def compact(data: dict[str, Any]) -> dict[str, Any]:
 
 
 def _status(row: dict[str, Any]) -> dict[str, Any]:
-    """Only a known status is worth mentioning."""
+    """An unknown application status is stated, because the model otherwise assumes that applications are open."""
     return {
-        'applications': None if row['application_status'] == 'unknown' else row['application_status'],
+        'applications': NOT_RECORDED if row['application_status'] == 'unknown' else row['application_status'],
         'scheme_status': row.get('scheme_status') if row.get('scheme_status') in ('inactive', 'archived') else None,
     }
 
 
+def _shorten(value: str | None) -> str | None:
+    if not value or len(value) <= SEARCH_TEXT_LIMIT:
+        return value
+    return value[:SEARCH_TEXT_LIMIT].rsplit(' ', 1)[0] + ' …'
+
+
 def format_match(row: dict[str, Any], eligibility: dict[str, Any] | None, similar: list[dict[str, Any]]) -> dict[str, Any]:
+    criteria = _shorten(_criteria(row))
     return compact({
         'id': row['id'], 'name': row['name'], 'by': row['authority'], 'level': row['government_level'],
         'only_in_district': row['implementing_district'], **_status(row), 'summary': row['summary'],
+        'benefits': _shorten(row['benefits_description'] or '; '.join(item['summary'] for item in row['benefit_details'] or [])),
+        'criteria': criteria,
+        'for': None if criteria else row['beneficiary_description'],  # Mostly repeats the criteria.
+        'exclusions': _shorten(_exclusions(row)),
         'eligibility': eligibility,
         'same_scheme_by': [{'id': other['id'], 'by': other['implementing_district'] or other['authority']} for other in similar[:MAX_SIMILAR]],
     })
@@ -45,19 +57,25 @@ def _unresolved(rules: dict[str, Any] | None) -> list[str]:
     return [item['summary'] for item in (rules or {}).get('unresolved_conditions', [])]
 
 
+def _criteria(row: dict[str, Any]) -> str | None:
+    """The description is the readable form of the rules. The rules fill in when it is missing."""
+    return row['eligibility_description'] or _rule_text(row['eligibility_rules'])
+
+
+def _exclusions(row: dict[str, Any]) -> str | None:
+    return row['exclusion_description'] or _rule_text(row['exclusion_rules'])
+
+
 def _overview(row, _):
     return compact({'about': row['description'] or row['summary'], 'for': row['beneficiary_description']})
 
 
 def _eligibility(row, profile):
-    # The description is the readable form of the rules. The rules fill in when it is missing.
-    criteria = row['eligibility_description'] or _rule_text(row['eligibility_rules'])
-    exclusions = row['exclusion_description'] or _rule_text(row['exclusion_rules'])
     return compact({
-        'criteria': criteria or NOT_RECORDED,
+        'criteria': _criteria(row) or NOT_RECORDED,
         'for': row['beneficiary_description'],
         'other_conditions': None if row['eligibility_description'] else _unresolved(row['eligibility_rules']),
-        'exclusions': exclusions,
+        'exclusions': _exclusions(row),
         'priority_given_to': _rule_text(row['preference_rules']),
         'user_check': check_eligibility(row, profile) if profile else None,
     })

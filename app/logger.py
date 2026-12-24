@@ -50,6 +50,7 @@ def log_exception(message: str, exc: BaseException) -> None:
 class TokenUsage:
     calls: int = 0
     input: int = 0
+    cached: int = 0  # The part of `input` that Azure had already processed.
     output: int = 0
     total: int = 0
 
@@ -65,6 +66,7 @@ def record_llm_usage(metadata: dict | None) -> None:
     metadata = metadata or {}
     usage.calls += 1
     usage.input += metadata.get('input_tokens', 0)
+    usage.cached += (metadata.get('input_token_details') or {}).get('cache_read') or 0
     usage.output += metadata.get('output_tokens', 0)
     usage.total += metadata.get('total_tokens', 0)
 
@@ -113,5 +115,7 @@ class RequestLogMiddleware:
         phrase = 'Client Closed Request' if status == 499 else HTTPStatus(status).phrase
         parts = [f'{scope["method"]} {_route(scope)}', f'{status} {phrase}']
         if usage.calls:
-            parts.append(f'[in={usage.input}, out={usage.output}, tot={usage.total}]')
+            parts.append(
+                f'[calls={usage.calls}, in={usage.input}, cached={usage.cached}, out={usage.output}, tot={usage.total}]'
+            )
         logger.log(level, ' - '.join([*parts, f'{seconds:.2f}s']))

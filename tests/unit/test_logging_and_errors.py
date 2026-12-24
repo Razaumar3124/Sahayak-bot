@@ -28,7 +28,10 @@ def client():
     @app.post('/api/session/{session_id}')
     async def chat(session_id: str):
         async def call(tokens):
-            record_llm_usage({'input_tokens': tokens, 'output_tokens': 10, 'total_tokens': tokens + 10})
+            record_llm_usage({
+                'input_tokens': tokens, 'output_tokens': 10, 'total_tokens': tokens + 10,
+                'input_token_details': {'cache_read': 50},
+            })
 
         await asyncio.gather(call(100), call(200))
 
@@ -60,7 +63,7 @@ def test_request_line_adds_up_tokens_and_hides_session(client, caplog):
     client.post(f'/api/session/{SESSION}')
     (line,) = lines(caplog)
     assert re.fullmatch(
-        r'\[[^]]+\] - INFO - POST /api/session/\{session_id\} - 200 OK - \[in=300, out=20, tot=320\] - \d+\.\d\ds', line
+        r'\[[^]]+\] - INFO - POST /api/session/\{session_id\} - 200 OK - \[calls=2, in=300, cached=100, out=20, tot=320\] - \d+\.\d\ds', line
     )
 
 

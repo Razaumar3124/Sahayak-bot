@@ -2,6 +2,7 @@ import pytest
 
 from app.schemas.profile import parse_fact
 from app.tools.eligibility import check_eligibility
+from app.utils.districts import find_district
 from tests.helpers import rules
 
 
@@ -94,3 +95,9 @@ def test_widow_follows_from_marital_status():
     condition = [('applicant.is_widow', 'eq', True)]
     assert status(condition, {'marital_status': 'widowed'})['status'] == 'conditions_met'
     assert status(condition, {'marital_status': 'widowed', 'gender': 'male'})['status'] == 'not_eligible'
+
+
+def test_marathi_district_names():
+    names = {'सातारा': 'Satara', 'नागपूर': 'Nagpur', 'पुणे जिल्हा': 'Pune', 'उस्मानाबाद': 'Dharashiv', 'मुंबई उपनगर': 'Mumbai Suburban'}
+    assert {name: find_district(name) for name in names} == names
+    assert find_district('गोवा') is None

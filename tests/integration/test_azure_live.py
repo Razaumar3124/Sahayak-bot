@@ -5,19 +5,16 @@ Tool results are fixed sample data, so the database is not used.
 """
 
 import asyncio
-import json
 import os
 import re
 
 import pytest
-from langchain_core.messages import ToolMessage
 from langgraph.checkpoint.memory import InMemorySaver
 
 from app import logger
 from app.agents.scheme_agent import SchemeAgent, create_model
 from app.config import settings
-from app.tools.definitions import TOOLS
-from app.tools.toolset import ToolResults, Toolset
+from app.tools.toolset import Context, Toolset
 from app.workflows.chat import ChatService
 from app.workflows.graph import build_graph
 
@@ -35,23 +32,28 @@ DETAILS = {'schemes': [{
 
 
 class SampleToolset(Toolset):
-    """Real profile handling, fixed search results, and a record of the calls."""
+    """The real toolset with fixed search results, and a record of the calls."""
 
     def __init__(self):
         super().__init__(None, None)
         self.calls = []
 
-    async def run(self, calls, profile, language):
+    async def run(self, calls, profile, language, context=Context()):
         self.calls += [(call['name'], call['args']) for call in calls]
-        for call in calls:
-            TOOLS[call['name']].model_validate(call['args'])  # The model must follow the schemas.
-        updates = [call for call in calls if call['name'] == 'update_user_profile']
-        results = await super().run(updates, profile, language)
-        for call in calls:
-            if call not in updates:
-                content = SEARCH if call['name'] == 'search_schemes' else DETAILS
-                results.messages.append(ToolMessage(json.dumps(content), tool_call_id=call['id']))
-        return ToolResults(results.messages, results.profile, {'203': {'name': 'PMEGP', 'url': URL}})
+        return await super().run(calls, profile, language, context)
+
+    async def _search(self, args, results, language, context):
+        results.schemes['203'] = {'name': 'PMEGP', 'url': URL}
+        results.last_search = args.model_dump(exclude={'more'})
+        return SEARCH
+
+    async def _details(self, args, results, language):
+        return DETAILS
+
+
+def last_call(calls, wanted):
+    """The toolset refuses a wrong call and explains why, so the last one counts."""
+    return [args for name, args in calls if name == wanted][-1]
 
 
 def converse(*questions):
@@ -83,7 +85,7 @@ def test_recommendation(question, script):
     ((answer, calls),), profile, usage = converse(question)
     names = [name for name, _ in calls]
     assert 'search_schemes' in names and 'update_user_profile' in names
-    search = next(args for name, args in calls if name == 'search_schemes')
+    search = last_call(calls, 'search_schemes')
     assert search['query'].isascii() and search.get('personalized') is True
     # On failure, `calls` shows whether the model left a fact out or sent a value that was refused.
     expected = {'age': 30, 'district': 'Pune', 'gender': 'female'}
@@ -92,14 +94,22 @@ def test_recommendation(question, script):
     assert len(re.findall(script, answer['reply'])) > 40
     if script == r'[A-Za-z]':
         assert not re.search(r'[\u0900-\u097F]', answer['reply'])
+    if question.startswith('Mi '):
+        assert re.search(r'\b(aahe|ahe|aahet|ahet|sathi|tumhi|tumchya)\b', answer['reply'], re.IGNORECASE), answer['reply']
     assert usage.calls >= 2 and usage.total == usage.input + usage.output > 0
 
 
 def test_follow_up_uses_the_earlier_scheme():
     (_, (answer, calls)), _, _ = converse('Tell me about PMEGP', 'What documents do I need for it?')
-    details = next(args for name, args in calls if name == 'get_scheme_details')
+    details = last_call(calls, 'get_scheme_details')
     assert details['scheme_ids'] == [203] and 'documents' in details['sections']
     assert 'aadhaar' in answer['reply'].lower()
+
+
+@pytest.mark.parametrize('question', ['Are there any other schemes?', 'आणखी योजना आहेत का?', 'Ajun yojana aahet ka?'])
+def test_asking_for_more_searches_again(question):
+    (_, (_, calls)), _, _ = converse('Which schemes can help me start a business in Pune?', question)
+    assert any(name == 'search_schemes' and args.get('more') for name, args in calls), calls
 
 
 def test_unrelated_question_needs_no_tools():

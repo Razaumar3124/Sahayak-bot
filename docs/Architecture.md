@@ -133,7 +133,7 @@ The eight planned tools became three. Tool descriptions are sent with every mode
 
 | Tool | Responsibility | Planned tools it covers |
 | --- | --- | --- |
-| `search_schemes` | Finds schemes and returns short summaries. With `personalized`, also checks eligibility and removes schemes that fail | `search_schemes`, `rank_schemes` |
+| `search_schemes` | Finds schemes and returns their benefits and main conditions, so a recommendation needs no second call. With `personalized`, also checks eligibility and removes schemes that fail. With `more`, repeats the last search without the schemes already shown | `search_schemes`, `rank_schemes` |
 | `get_scheme_details` | Reads only the chosen sections: overview, eligibility, benefits, documents, application | `get_scheme_details`, `check_eligibility`, `get_required_documents`, `get_application_process` |
 | `update_user_profile` | Checks and saves facts | `update_user_profile`. Reading needs no tool: saved facts are added to the prompt |
 
@@ -207,7 +207,16 @@ We will test it on real English and Marathi scheme questions before launch.
 
 **Government of India**
 
-Python enforces this hierarchy among the five most relevant schemes left after the eligibility check. While the user's district is unknown, single-district schemes are ranked last, because most would be for another district.
+Relevance decides the order, and Python adds a small bonus for local schemes: `score = relevance × (1 + bonus)`. This is applied after the eligibility check and before the best five are chosen. It replaces strict ordering by level, which often moved the best match down the list.
+
+| Level | Bonus |
+| --- | --- |
+| Zilla Parishad, only when the user's district is known | 5% |
+| Mahamandal | 3.3% |
+| Maharashtra Government | 1.7% |
+| Government of India | 0% |
+
+The values are in `LEVEL_BONUS` in `app/config.py`. A scheme limited to one district also gets no bonus while the user's district is unknown.
 
 An irrelevant or ineligible district-level scheme will not take priority over a suitable central government scheme.
 
@@ -240,7 +249,10 @@ flowchart TD
 | Messages | User messages and final replies. The last 12 are sent to the model |
 | Profile | Facts the user has given |
 | Schemes | ID, name and link of schemes found, so replies can be checked |
+| Last search | Query and filters that "show more" continues, even after the question has left the recent messages |
 | Steps, rounds, corrected | Working data for one message, cleared afterwards. At most 4 tool rounds |
+
+**Asking for more schemes:** the schemes already shown are read from the `[#ID]` marks in earlier replies. The search query leaves them out, together with schemes of the same name from other bodies, so no second query or larger result is needed. This also happens when the user's own words clearly ask for others but the model forgets to say so. Changes such as another government level are applied on top of the last search. Only one search is remembered: after two different searches in one message, "more" continues the last one.
 
 Tool results are not kept after a reply; scheme text is read again when needed. There is no conversation summary yet, because the saved profile and recent messages cover the current need without another model call.
 
@@ -321,6 +333,9 @@ We will avoid sending the entire conversation history to the LLM on every reques
 | Incorrect eligibility            | Ground analysis in retrieved eligibility criteria |
 | Premature recommendations        | Mandatory LangGraph validation stage              |
 | Wrong government priority        | Python-controlled ranking                         |
+| Details of the wrong scheme      | Details are read only for schemes found in the conversation |
+| Unconfirmed application status   | Unknown status is sent as "not recorded"           |
+| Repeated recommendations         | Schemes already shown are excluded in the search query |
 | Fake application URLs            | Use stored official sources; exclude failed links |
 | Unreviewed scheme data           | Show the official source and a verification note  |
 | Repeated questions               | Persistent user profiles                          |
@@ -339,7 +354,7 @@ We will avoid sending the entire conversation history to the LLM on every reques
 | Data structure       | Unified multilingual scheme tables              |
 | Languages            | English and Marathi; English data first         |
 | Retrieval            | Hybrid search                                   |
-| Government priority  | Python-controlled hierarchy                     |
+| Government priority  | Relevance with a Python-controlled local bonus  |
 | Eligibility          | Initially LLM-assisted with evidence validation |
 | Memory               | LangGraph checkpoints + structured profiles     |
 | Structured outputs   | Pydantic                                        |

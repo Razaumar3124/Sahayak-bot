@@ -41,6 +41,18 @@ Remove-Item Env:RUN_LIVE_LLM_TESTS
 
 These check tool calls, memory and replies in English, Marathi and Roman Marathi, using sample scheme data.
 
+## Benchmark
+
+`benchmarks/run.py` asks 30 fixed questions in English, Marathi and Roman Marathi and reports response time, tokens, LLM calls, database time and repeated schemes. It uses the real deployment and database in `.env`.
+
+```powershell
+uv run python benchmarks/run.py run after.json
+uv run python benchmarks/run.py run before.json --code OLD_FOLDER
+uv run python benchmarks/run.py compare before.json after.json
+```
+
+`OLD_FOLDER` is a copy of an earlier version, for example from `git worktree add OLD_FOLDER COMMIT`. The result files contain the replies, for judging quality by hand.
+
 ## Test page
 
 A chat page for trying the bot on your own computer. It uses only the API below. Use two terminals in the project folder:
@@ -118,6 +130,7 @@ sahayak-bot/
 │   └── config.py               Backend address, timeouts, sample questions
 ├── .streamlit/config.toml      Streamlit settings (local access only)
 ├── migrations/                 Alembic revisions and backfill data
+├── benchmarks/run.py           Asks fixed questions and measures the answers
 ├── tests/
 │   ├── helpers.py              Sample rows, schemes, rules and a stand-in model
 │   ├── unit/                   Run anywhere

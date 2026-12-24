@@ -5,11 +5,12 @@ from contextlib import asynccontextmanager
 import pytest
 from sqlalchemy import insert, select, update
 
+from app.config import SEARCH_TEXT_LIMIT
 from app.database.models import schemes, translations
 from app.embeddings.generate import generate, outdated_rows
 from app.ingestion.store import save_english
 from app.retrieval.search import SearchFilters, search
-from app.tools.toolset import Toolset
+from app.tools.toolset import Context, Toolset
 from tests.helpers import make_row, make_scheme, rules
 
 
@@ -84,8 +85,9 @@ def call(name, **args):
     return {'name': name, 'args': args, 'id': name}
 
 
-def run_tools(conn, calls, profile=None, language='en'):
-    results = asyncio.run(Toolset(AsyncDatabase(conn), FakeEmbedder()).run(calls, profile or {}, language))
+def run_tools(conn, calls, profile=None, language='en', **context):
+    toolset = Toolset(AsyncDatabase(conn), FakeEmbedder())
+    results = asyncio.run(toolset.run(calls, profile or {}, language, Context(**context)))
     return [json.loads(message.content) for message in results.messages], results
 
 
@@ -123,11 +125,46 @@ def test_personalized_search_uses_facts_from_the_same_step(conn, ids):
     assert str(loan['same_scheme_by'][0]['id']) in results.schemes
 
 
-def test_local_schemes_rank_last_without_a_district(conn, ids):
+def test_search_result_holds_what_a_recommendation_needs(conn, ids):
+    conn.execute(update(translations).where(translations.c.scheme_id == ids['Farm Youth']).values(
+        benefits_description='word ' * 200, beneficiary_description='Young farmers',
+    ))
     (searched,), _ = run_tools(conn, [call('search_schemes', query='farm irrigation')])
-    levels = [scheme['level'] for scheme in searched['schemes']]
-    assert levels[0] == 'mahamandal' and levels[-1] == 'zilla_parishad' and 'note' in searched
-    assert 'eligibility' not in searched['schemes'][0]
+    assert 'only_in_district' in searched['note']
+    (youth,) = [scheme for scheme in searched['schemes'] if scheme['id'] == ids['Farm Youth']]
+    assert youth['criteria'] == 'age at most 25' and 'eligibility' not in youth and 'for' not in youth
+    assert youth['benefits'].endswith(' …') and len(youth['benefits']) <= SEARCH_TEXT_LIMIT + 2
+
+
+def test_more_continues_the_last_search_without_repeats(conn, ids):
+    profile = {'age': 40, 'district': 'Pune'}
+    (first,), results = run_tools(conn, [call('search_schemes', query='farm irrigation', personalized=True)], profile)
+    assert ids['Farm Pump Pune'] == first['schemes'][0]['id']
+    more = call('search_schemes', more=True)
+    # One of the two schemes named "Farm Loan" was shown, so neither may come back.
+    shown = frozenset({ids['Farm Pump Pune'], ids['Farm Loan']})
+    (second,), later = run_tools(conn, [more], profile, shown=shown, last_search=results.last_search)
+    found = {scheme['id'] for scheme in second['schemes']}
+    assert found and not found & {*shown, ids['Farm Loan ']}
+    assert second['removed_as_not_eligible'] == 1  # Still checked against the user's facts.
+    assert later.last_search == results.last_search
+    # A change keeps the rest of the search.
+    central = call('search_schemes', more=True, government_level='central')
+    (changed,), later = run_tools(conn, [central], profile, last_search=results.last_search)
+    assert [scheme['id'] for scheme in changed['schemes']] == [ids['Farm Loan']]
+    assert later.last_search == {**results.last_search, 'government_level': 'central'}
+    (none_left,), _ = run_tools(conn, [more], profile, shown=frozenset(ids.values()), last_search=results.last_search)
+    assert none_left == {'schemes': [], 'note': 'No further schemes found.'}
+    # A Marathi query cannot be searched, so the last one is used without another model call.
+    marathi = call('search_schemes', query='शेती योजना', more=True, district='पुणे')
+    (repeated,), later = run_tools(conn, [marathi], profile, shown=shown, last_search=results.last_search)
+    assert repeated == second and later.last_search['query'] == 'farm irrigation'
+    # The model forgot `more`, but the user asked for others.
+    plain = call('search_schemes', query='farm irrigation')
+    (forced,), _ = run_tools(conn, [plain], profile, shown=shown, wants_more=True)
+    assert forced['schemes'] and not {scheme['id'] for scheme in forced['schemes']} & shown
+    (nothing_to_continue,), _ = run_tools(conn, [more])
+    assert 'query is required' in nothing_to_continue['error']
 
 
 def test_details_return_only_requested_sections(conn, ids):
@@ -154,11 +191,34 @@ def test_marathi_text_is_used_when_present(conn, ids):
     assert english['schemes'][0]['name'] == 'Farm Loan'
 
 
+def test_rare_words_decide_keyword_search(conn, ids):
+    # A common word used twice must not outweigh the one word that names the scheme.
+    conn.execute(update(translations).values(search_text='subsidy subsidy'))
+    conn.execute(update(translations).where(translations.c.scheme_id == ids['Student Award']).values(search_text='PMEGP'))
+    rows = asyncio.run(search(AsyncDatabase(conn), FakeEmbedder(), 'PMEGP subsidy'))
+    assert rows[0]['id'] == ids['Student Award']
+
+
+def test_schemes_of_other_states_are_hidden(conn, ids):
+    for name, states in (('Farm Youth', ['Sikkim', 'West Bengal']), ('Farm Loan', ['Kerala', 'Maharashtra'])):
+        conn.execute(update(schemes).where(schemes.c.id == ids[name]).values(geographical_coverage={'states': states}))
+    found = [row['id'] for row in asyncio.run(search(AsyncDatabase(conn), FakeEmbedder(), 'farm'))]
+    assert ids['Farm Youth'] not in found and {ids['Farm Loan'], ids['Farm Pump Pune']} <= set(found)
+
+
+def test_details_need_an_id_from_the_conversation(conn, ids):
+    wanted = call('get_scheme_details', scheme_ids=[ids['Farm Youth']], sections=['application'])
+    (refused,), _ = run_tools(conn, [wanted], known=frozenset({ids['Farm Loan']}))
+    assert 'not the position' in refused['error']
+    (answer,), _ = run_tools(conn, [wanted], known=frozenset({ids['Farm Youth']}))
+    assert answer['schemes'][0]['applications'] == 'not recorded'
+
+
 def test_mistakes_are_explained_to_the_model(conn, ids):
     answers, results = run_tools(conn, [
         call('drop_tables'), call('get_scheme_details', scheme_ids=[1, 2, 3, 4], sections=['overview']),
-        call('search_schemes', query='farm', district='Goa'),
+        call('search_schemes', query='farm', district='Goa'), call('search_schemes', query='शेती योजना'),
         call('update_user_profile', facts=[{'name': 'age', 'value': 'old'}, {'name': 'gender', 'value': 'male'}]),
     ])
-    assert all('error' in answer for answer in answers[:3])
-    assert answers[3] == {'rejected': {'age': 'must be a number'}} and results.profile == {'gender': 'male'}
+    assert all('error' in answer for answer in answers[:4]) and 'must be in English' in answers[3]['error']
+    assert answers[4] == {'rejected': {'age': 'must be a number'}} and results.profile == {'gender': 'male'}

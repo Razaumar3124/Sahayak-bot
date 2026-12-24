@@ -90,7 +90,7 @@ def test_broken_tool_arguments_are_answered(azure):
     reply = ask(agent)
     assert reply.invalid_tool_calls == []
     results = asyncio.run(Toolset(None, None).run(reply.tool_calls, {}, 'en'))
-    assert results.messages[0].tool_call_id == 'call_0' and 'query: Field required' in results.messages[0].content
+    assert results.messages[0].tool_call_id == 'call_0' and 'query is required' in results.messages[0].content
 
 
 def test_token_usage_is_added_up(azure):

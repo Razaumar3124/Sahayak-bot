@@ -13,6 +13,9 @@ EMBEDDING_MAX_TOKENS = 512
 LLM_TEMPERATURE = 0  # Steady tool choices and wording. Reasoning models such as gpt-5 do not accept this setting.
 SEARCH_CANDIDATES = 20  # Taken from each of vector and keyword search before merging.
 SEARCH_RESULTS = 5  # Schemes shown to the model per search.
+SEARCH_TEXT_LIMIT = 600  # Characters of each long text in a search result. Details are never shortened.
+# Added to a scheme's relevance, so local schemes move up a little but cannot displace a much better match.
+LEVEL_BONUS = {'zilla_parishad': 0.05, 'mahamandal': 0.033, 'state': 0.017, 'central': 0.0, 'unknown': 0.0}
 MAX_DETAIL_SCHEMES = 3  # Schemes per details request.
 MAX_TOOL_ROUNDS = 4  # Tool rounds per message before the model must answer.
 HISTORY_MESSAGES = 12  # Earlier messages sent to the model.

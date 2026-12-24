@@ -1,0 +1,1101 @@
+[
+ {
+  "question": "I am a 30 year old woman in Pune and want to start a small business. Which schemes can help me?",
+  "more": false,
+  "seconds": 6.332559600006789,
+  "llm_calls": 3,
+  "input": 6122,
+  "cached": 2560,
+  "output": 408,
+  "llm_s": 6.257203699788079,
+  "db_queries": 1,
+  "db_ms": 13.10159987770021,
+  "tools": [
+   [
+    "search_schemes",
+    {
+     "query": "small business",
+     "personalized": true,
+     "district": "Pune"
+    }
+   ],
+   [
+    "update_user_profile",
+    {
+     "facts": [
+      {
+       "name": "age",
+       "value": "30"
+      },
+      {
+       "name": "gender",
+       "value": "female"
+      },
+      {
+       "name": "district",
+       "value": "Pune"
+      },
+      {
+       "name": "occupation",
+       "value": "business"
+      }
+     ]
+    }
+   ]
+  ],
+  "schemes": {
+   "1012": "Pradhan Mantri Mudra Yojana (PMMY)",
+   "890": "Small Loan Scheme",
+   "199": "Single Point Registration Scheme",
+   "219": "Green Business Scheme",
+   "269": "Establishment of Entrepreneur for Breed Development in Small Ruminant Sector (Sheep and Goat Farming)"
+  },
+  "repeated": [],
+  "error": null,
+  "script_ok": true,
+  "roman_ok": null,
+  "reply": "Here are some government schemes that can help you start a small business in Pune:\n\n1. **Pradhan Mantri Mudra Yojana (PMMY)** [#1012]\n   - Provides collateral-free loans to micro and small business owners.\n   - Helps start new businesses, expand existing ones, and improve working capital.\n   - Check eligibility on the official page.\n\n2. **Small Loan Scheme** [#890]\n   - Offers loans at 5% per annum interest for the tannery community.\n   - Includes a subsidy and loan portion through NSFDC.\n   - Confirm details and eligibility with the authority.\n\n3. **Single Point Registration Scheme** [#199]\n   - Helps Micro and Small Enterprises participate in Government purchases.\n   - Offers benefits like free tender sets and EMD exemption.\n   - Must have Udyam Registration; check for exclusions.\n\n4. **Green Business Scheme** [#219]\n   - Provides loans for income-generating activities that help mitigate climate change.\n   - Offers need-based loans up to 90% of unit cost, with a 1% rebate for female beneficiaries.\n   - Eligibility is limited to Safai Karamcharis and their dependents.\n\n5. **Establishment of Entrepreneur for Breed Development in Small Ruminant Sector** [#269]\n   - Offers a capital subsidy of up to Rs. 50 lakh for sheep and goat breeding units.\n   - Subsidy is for capital expenditure only, with specific eligibility criteria.\n   - Check for exclusions regarding working capital and land costs.\n\nNext step: Review the schemes and check the official pages for more details on eligibility and application processes."
+ },
+ {
+  "question": "Are there any other schemes?",
+  "more": true,
+  "seconds": 5.427876000059769,
+  "llm_calls": 2,
+  "input": 4803,
+  "cached": 2944,
+  "output": 441,
+  "llm_s": 5.341800699941814,
+  "db_queries": 1,
+  "db_ms": 50.105000147596,
+  "tools": [
+   [
+    "search_schemes",
+    {
+     "more": true,
+     "personalized": true
+    }
+   ]
+  ],
+  "schemes": {
+   "160": "Consortia & Tender Marketing Scheme",
+   "76": "Agri-Clinics And Agri-Business Centres Scheme",
+   "310": "Development Support for Coffee in Traditional Areas: Support to Small Growers' Collectives/ SHGs/ Cooperatives for Coffee Marketing",
+   "182": "Reimbursement of membership Fee in Government promoted E-Commerce Portals",
+   "171": "Testing Fee Reimbursement Scheme"
+  },
+  "repeated": [],
+  "error": null,
+  "script_ok": true,
+  "roman_ok": null,
+  "reply": "Here are some additional government schemes that may assist you in starting a small business:\n\n1. **Consortia & Tender Marketing Scheme** [#160]\n   - Helps Micro and Small Enterprises bid for government and PSU tenders, either individually or as consortia.\n   - Provides tender access and support, including exemptions for SC/ST-owned units.\n   - Must be a registered micro or small enterprise with NSIC; check for exclusions.\n\n2. **Agri-Clinics And Agri-Business Centres Scheme** [#76]\n   - Offers training, start-up loans, and a composite subsidy for agriculture-qualified individuals to set up Agri-Clinics and Agri-Business Centres.\n   - Provides a 44% subsidy for women and SC/ST candidates, with project costs up to ₹20 lakh.\n   - Eligibility requires specific agricultural qualifications; confirm your education details.\n\n3. **Development Support for Coffee in Traditional Areas** [#310]\n   - Provides a subsidy of ₹4.00 per kg of clean coffee for small growers' collectives, SHGs, and cooperatives.\n   - Must market clean coffee through recognized channels.\n   - Check if your organization qualifies and confirm the traditional coffee-growing status.\n\n4. **Reimbursement of Membership Fee in Government Promoted E-Commerce Portals** [#182]\n   - Reimburses 80% of annual membership fees for SC/ST Micro and Small Enterprises, up to ₹25,000.\n   - Must represent a micro or small enterprise with SC/ST shareholding over 51% for partnerships.\n   - Confirm your category and enterprise type.\n\n5. **Testing Fee Reimbursement Scheme** [#171]\n   - Reimburses up to 80% of product testing fees for SC/ST-owned micro and small enterprises.\n   - Covers various testing fees, with a limit of ₹1,00,000 per financial year.\n   - Must be a registered micro or small enterprise; check your category and registration status.\n\nNext step: Review these schemes and check the official pages for more details on eligibility and application processes."
+ },
+ {
+  "question": "Show me more, but only central government ones.",
+  "more": true,
+  "seconds": 5.146376899909228,
+  "llm_calls": 2,
+  "input": 5600,
+  "cached": 3840,
+  "output": 412,
+  "llm_s": 5.0794273999053985,
+  "db_queries": 1,
+  "db_ms": 34.30710011161864,
+  "tools": [
+   [
+    "search_schemes",
+    {
+     "query": "small business",
+     "government_level": "central",
+     "more": true,
+     "personalized": true
+    }
+   ]
+  ],
+  "schemes": {
+   "270": "Tea Development and Promotion Scheme (TDPS): Plantation Development for Small Tea Growers (PDSTG): Mechanization for Individual Small Growers",
+   "118": "Incubation Scheme",
+   "104": "Bank Loan Processing Fee Reimbursement Scheme",
+   "167": "Design Scheme Under MSME Innovative Scheme",
+   "242": "Raw Material Assistance Scheme"
+  },
+  "repeated": [],
+  "error": null,
+  "script_ok": true,
+  "roman_ok": null,
+  "reply": "Here are more central government schemes that can assist you in starting a small business:\n\n1. **Tea Development and Promotion Scheme (TDPS): Plantation Development for Small Tea Growers (PDSTG): Mechanization for Individual Small Growers** [#270]\n   - Provides assistance for small tea growers to acquire plantation machinery.\n   - Benefits include financial support for various machinery, with specific ceiling limits.\n   - Must be a small tea grower; confirm if you meet the criteria.\n\n2. **Incubation Scheme** [#118]\n   - Supports institutions in nurturing business ideas and setting up incubator facilities.\n   - Offers funding up to ₹15 lakh for idea development and up to ₹1 crore for plant and machinery.\n   - Eligibility requires involvement in incubation activities; check your organization type.\n\n3. **Bank Loan Processing Fee Reimbursement Scheme** [#104]\n   - Reimburses part of bank loan processing fees for SC/ST-owned Micro and Small Enterprises.\n   - Offers up to 80% of the processing fee or ₹1,00,000, whichever is lower.\n   - Must own or represent a micro or small enterprise; confirm your category.\n\n4. **Design Scheme Under MSME Innovative Scheme** [#167]\n   - Provides design advice, consultancy, and grant support for design projects.\n   - Government contributes a significant portion of the project cost, with specific limits.\n   - Must be a registered MSME with Udyam Registration; check your registration status.\n\n5. **Raw Material Assistance Scheme** [#242]\n   - Offers credit support for MSMEs to buy indigenous and imported raw materials.\n   - Provides credit support for up to 180 days against a Bank Guarantee.\n   - Must have Udyam Registration; trading activities are not allowed.\n\nNext step: Review these schemes and check the official pages for more details on eligibility and application processes."
+ },
+ {
+  "question": "What documents do I need for the first one?",
+  "more": false,
+  "seconds": 2.2958980000112206,
+  "llm_calls": 2,
+  "input": 5254,
+  "cached": 4736,
+  "output": 72,
+  "llm_s": 2.2796225999481976,
+  "db_queries": 1,
+  "db_ms": 1.924700103700161,
+  "tools": [
+   [
+    "get_scheme_details",
+    {
+     "scheme_ids": [
+      1012
+     ],
+     "sections": [
+      "documents"
+     ]
+    }
+   ]
+  ],
+  "schemes": {
+   "1012": "Pradhan Mantri Mudra Yojana (PMMY)"
+  },
+  "repeated": [
+   "pradhan mantri mudra yojana (pmmy)"
+  ],
+  "error": null,
+  "script_ok": true,
+  "roman_ok": null,
+  "reply": "For the **Pradhan Mantri Mudra Yojana (PMMY)** [#1012], the specific documents required are not recorded. I recommend checking the official page for the most accurate and updated information regarding the necessary documentation for applying."
+ },
+ {
+  "question": "मी साताऱ्यातील शेतकरी आहे. ठिबक सिंचनासाठी कोणती योजना आहे?",
+  "more": false,
+  "seconds": 6.882139400113374,
+  "llm_calls": 2,
+  "input": 3862,
+  "cached": 1280,
+  "output": 576,
+  "llm_s": 6.816435699816793,
+  "db_queries": 1,
+  "db_ms": 13.172999955713749,
+  "tools": [
+   [
+    "search_schemes",
+    {
+     "query": "farmer drip irrigation subsidy",
+     "district": "Satara",
+     "personalized": true
+    }
+   ]
+  ],
+  "schemes": {
+   "991": "Subsidy to Cooperative Lift Irrigation Scheme",
+   "1129": "Birsa Munda Agricultural Revolution Scheme for the year 2024-25",
+   "272": "Chief Minister Sustainable Agriculture Irrigation Scheme - Magel Tyala Shettale (Individual Farm Pond)",
+   "289": "Pradhan Mantri Krishi Sinchayee Yojana: Per Drop More Crop"
+  },
+  "repeated": [],
+  "error": null,
+  "script_ok": true,
+  "roman_ok": null,
+  "reply": "साताऱ्यातील शेतकऱ्यांसाठी ठिबक सिंचनासाठी काही योजना उपलब्ध आहेत:\n\n1. **सहकारी लिफ्ट सिंचन योजना** [#991]\n   - ही योजना शेतकऱ्यांच्या सहकारी लिफ्ट सिंचन प्रकल्पांसाठी राज्य वित्तीय सहाय्य देते.\n   - प्रकल्प खर्चाचा २५% किंवा ₹१०,००,००० (जो कमी असेल) पर्यंत आर्थिक सहाय्य.\n   - मोठे/मध्यम/लहान शेतकरी पात्र आहेत.\n\n2. **बिरसा मुंडा कृषी क्रांती योजना २०२४-२५** [#1129]\n   - अनुसूचित जमातीच्या शेतकऱ्यांसाठी सिंचन व कृषी वस्त्रांसाठी अनुदान योजना.\n   - विविध वस्त्रांसाठी अनुदान मर्यादा: नवीन सिंचन विहीर ₹४,००,०००; जुनी विहीर दुरुस्ती ₹१,००,०००; ठिबक सिंचनासाठी ९०% ₹९७,००० पर्यंत.\n   - अनुसूचित जमातीचा शेतकरी असावा, कास्ट सर्टिफिकेट, ७/१२ व ८-ए मध्ये स्वतःच्या नावावर जमीन असावी.\n\n3. **मुख्यमंत्री शाश्वत कृषी सिंचन योजना - माघेल त्याला शेततळे (व्यक्तिगत शेततळे)** [#272]\n   - शेतकऱ्यांना वैयक्तिक शेततळे बांधण्यासाठी ₹१४,४३३ ते ₹७५,००० पर्यंत अनुदान.\n   - कोंकण क्षेत्रात ०.२० हेक्टर किंवा इतर ठिकाणी ०.४० हेक्टर जमीन असावी.\n   - पूर्वी शेततळ्यासाठी अनुदान घेतलेले शेतकरी पात्र नाहीत.\n\n4. **प्रधानमंत्री कृषी सिंचाई योजना: प्रति थेंब अधिक पीक** [#289]\n   - केंद्र सरकारची योजना, ज्यामध्ये ठिबक व स्प्रिंकलर सिंचनासाठी ५५% किंवा ४५% सहाय्य.\n   - लहान व मध्यम शेतकऱ्यांसाठी ५५% सहाय्य, इतर शेतकऱ्यांसाठी ४५% पर्यंत.\n   - भारतीय नागरिक शेतकरी असावा, आधार आवश्यक आहे.\n\nकृपया अधिक माहिती आणि पात्रता तपासण्यासाठी अधिकृत पृष्ठावर जा."
+ },
+ {
+  "question": "आणखी योजना आहेत का?",
+  "more": true,
+  "seconds": 9.377261999994516,
+  "llm_calls": 4,
+  "input": 9273,
+  "cached": 7168,
+  "output": 674,
+  "llm_s": 9.261860800441355,
+  "db_queries": 1,
+  "db_ms": 55.98860001191497,
+  "tools": [
+   [
+    "search_schemes",
+    {
+     "query": "ठिबक सिंचन",
+     "more": true,
+     "personalized": true,
+     "district": "सातारा"
+    }
+   ],
+   [
+    "search_schemes",
+    {
+     "query": "drip irrigation",
+     "more": true,
+     "personalized": true,
+     "district": "सातारा"
+    }
+   ],
+   [
+    "search_schemes",
+    {
+     "query": "drip irrigation",
+     "more": true,
+     "personalized": true,
+     "district": "Satara"
+    }
+   ]
+  ],
+  "schemes": {
+   "321": "Large cardamom Irrigation Land Development : Irrigation equipment (nos)",
+   "294": "Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom:Large cardamom Irrigation Land Development : Irrigation / water storage structures(nos)",
+   "291": "Coffee Development Programme in North Eastern Region: Water Augmentation",
+   "303": "Development Support for Coffee in Traditional Areas: Water Augmentation",
+   "298": "Large cardamom Irrigation Land Development : Rainwater harvesting structure(nos)"
+  },
+  "repeated": [],
+  "error": null,
+  "script_ok": true,
+  "roman_ok": null,
+  "reply": "साताऱ्यातील ठिबक सिंचनासाठी आणखी काही योजना आहेत:\n\n1. **Large cardamom Irrigation Land Development : Irrigation equipment (nos)** [#321]\n   - ही योजना मोठ्या वेलदोडा उत्पादकांसाठी सिंचन उपकरणांवर अनुदान देते.\n   - सामान्य श्रेणीसाठी उपकरणांच्या खर्चाचा ५०% ₹१५,००० पर्यंत; SC/ST साठी ७५% ₹२०,००० पर्यंत.\n   - मोठ्या वेलदोडा उत्पादकांसाठी ०.१० ते ८ हेक्टर जमीन असावी.\n\n2. **Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom: Large cardamom Irrigation Land Development : Irrigation / water storage structures(nos)** [#294]\n   - मोठ्या वेलदोडा उत्पादकांसाठी सिंचन व जल संचय संरचना बांधण्यासाठी अनुदान.\n   - सामान्य श्रेणीसाठी ५०% ₹३०,००० पर्यंत; SC/ST साठी ७५% ₹४५,००० पर्यंत.\n   - ०.१० ते ८ हेक्टर जमीन असावी, आणि स्थानिक नियमांचे पालन करणे आवश्यक आहे.\n\n3. **Coffee Development Programme in North Eastern Region: Water Augmentation** [#291]\n   - उत्तर पूर्व क्षेत्रातील आदिवासी कॉफी उत्पादकांसाठी जल संचय व सिंचन संरचना तयार करण्यासाठी ७५% अनुदान.\n   - एकूण ₹१,२५,००० पर्यंत अनुदान.\n   - जमीन रेकॉर्ड स्वतःच्या नावावर असावी, प्रमाणित असावी.\n\n4. **Development Support for Coffee in Traditional Areas: Water Augmentation** [#303]\n   - कॉफी उत्पादकांसाठी जल संचय संरचना व ठिबक सिंचनासाठी अनुदान.\n   - ४०% अनुदान, ₹२,५०,००० पर्यंत.\n   - कॉफी उत्पादन १० हेक्टरपर्यंत असावे.\n\n5. **Large cardamom Irrigation Land Development : Rainwater harvesting structure(nos)** [#298]\n   - मोठ्या वेलदोडा उत्पादकांसाठी पावसाच्या पाण्याचे संचयन करण्यासाठी अनुदान.\n   - सामान्य श्रेणीसाठी ३३.३३% ₹१८,००० पर्यंत; SC/ST साठी ७५% ₹४०,००० पर्यंत.\n   - ०.१० ते ८ हेक्टर जमीन असावी.\n\nकृपया अधिक माहिती आणि पात्रता तपासण्यासाठी अधिकृत पृष्ठावर जा."
+ },
+ {
+  "question": "पहिल्या योजनेसाठी अर्ज कसा करायचा?",
+  "more": false,
+  "seconds": 3.3295689998194575,
+  "llm_calls": 2,
+  "input": 5352,
+  "cached": 4352,
+  "output": 207,
+  "llm_s": 3.3007070997264236,
+  "db_queries": 1,
+  "db_ms": 2.2962000221014023,
+  "tools": [
+   [
+    "get_scheme_details",
+    {
+     "scheme_ids": [
+      991
+     ],
+     "sections": [
+      "application"
+     ]
+    }
+   ]
+  ],
+  "schemes": {},
+  "repeated": [],
+  "error": null,
+  "script_ok": true,
+  "roman_ok": null,
+  "reply": "**सहकारी लिफ्ट सिंचन योजनेसाठी अर्ज कसा करायचा:**\n\n1. **अर्ज प्रक्रिया:** \n   - सहकारी लिफ्ट सिंचन सोसायट्या मार्फत अर्ज करा.\n\n2. **अधिकृत पृष्ठे:** \n   - अधिक माहिती आणि अर्ज प्रक्रियेबद्दल अधिकृत पृष्ठावर जा: [सहकारी लिफ्ट सिंचन योजना](https://mahasahakar.maharashtra.gov.in/en/scheme/subsidy-to-cooperative-lift-irrigation-scheme) किंवा [PDF माहिती](https://cdnbbsr.s3waas.gov.in/s392c5ad73d34a8c18d276a0f0b60ea745/uploads/2025/02/202504241169512910.pdf).\n\nकृपया अधिक माहिती मिळवण्यासाठी या लिंकवर भेट द्या."
+ },
+ {
+  "question": "Mazya mulila college sathi scholarship pahije, kontya yojana aahet?",
+  "more": false,
+  "seconds": 6.6515129001345485,
+  "llm_calls": 2,
+  "input": 3785,
+  "cached": 2560,
+  "output": 556,
+  "llm_s": 6.5784843997098505,
+  "db_queries": 1,
+  "db_ms": 29.443299863487482,
+  "tools": [
+   [
+    "search_schemes",
+    {
+     "query": "college scholarship",
+     "personalized": true
+    }
+   ]
+  ],
+  "schemes": {
+   "651": "Pradhan Mantri Uchchatar Shiksha Protsahan (PM-USP) Central Sector Scheme of Scholarship for College and University students",
+   "763": "Pragati Scholarship Scheme For Girl Students (Technical Diploma)",
+   "532": "Centrally Sponsored Scheme of Pre-matric Scholarship to Other Backward Classes (OBC) for Studies in India",
+   "1448": "Scholarship for Students with Disabilities",
+   "1450": "Scholarship for Economically Backward Students"
+  },
+  "repeated": [],
+  "error": null,
+  "script_ok": true,
+  "roman_ok": true,
+  "reply": "Tumhala college sathi scholarship sathi kahi yojanayen aahet. Yaa yojanayencha mahiti khali dilayela aahe:\n\n1. **Pradhan Mantri Uchchatar Shiksha Protsahan (PM-USP) Central Sector Scheme of Scholarship for College and University students** [#651]\n   - He yojana garib parivaratla meritorious students sathi aahe je regular degree courses pursue kartat.\n   - Labh: Pratham teen varshan sathi ₹12,000 varshik, post-graduation sathi ₹20,000 varshik.\n   - Mukhy condition: Class 12 madhe 80th percentile paryant, family income ₹4,50,000 varshik, aani Aadhaar-seeded bank account.\n\n2. **Pragati Scholarship Scheme For Girl Students (Technical Diploma)** [#763]\n   - He scholarship AICTE-approved institutions madhe technical diploma courses sathi aahe.\n   - Labh: ₹50,000 varshik college fees, computer, stationery, aani books sathi.\n   - Mukhy condition: Girl student, family income ₹8,00,000 varshik, aani maximum do girl children per family.\n\n3. **Centrally Sponsored Scheme of Pre-matric Scholarship to Other Backward Classes (OBC) for Studies in India** [#532]\n   - He scholarship OBC parents cha school-going children sathi aahe.\n   - Labh: Hostellers sathi ₹500 mahine, day scholars sathi ₹100 mahine.\n   - Mukhy condition: OBC students, family income ₹2,50,000 varshik, aani 60% attendance.\n\n4. **Scholarship for Students with Disabilities** [#1448]\n   - He scholarship Latur district madhe disabilities asnarya students sathi aahe.\n   - Labh: ₹9,000 to ₹14,600 varshik.\n   - Mukhy condition: Disability percent mahit asava aani class 9 ya class 10 madhe asava.\n\n5. **Scholarship for Economically Backward Students** [#1450]\n   - He scholarship Latur district madhe economically backward students sathi aahe.\n   - Labh: ₹500 varshik.\n   - Mukhy condition: Classes 11 aani 12 madhe asava.\n\nTumhala ya yojanayencha labh ghyaycha asel tar tumcha district mahit karu shakal ka?"
+ },
+ {
+  "question": "Ajun yojana aahet ka?",
+  "more": true,
+  "seconds": 6.142958500189707,
+  "llm_calls": 2,
+  "input": 4966,
+  "cached": 3072,
+  "output": 523,
+  "llm_s": 6.0750490999780595,
+  "db_queries": 1,
+  "db_ms": 47.60909988544881,
+  "tools": [
+   [
+    "search_schemes",
+    {
+     "more": true,
+     "query": "college scholarship"
+    }
+   ]
+  ],
+  "schemes": {
+   "746": "PM-YASASVI: Top Class College Education for OBC, EBC and DNT Students",
+   "972": "Establishment of new Government Nursing Colleges affiliated with Government Medical Colleges.",
+   "734": "National Talent Scholarship Undergraduate",
+   "748": "Post-Matric Scholarship for SC students",
+   "779": "Star College Scheme For Strengthening Of Science Education And Training At Undergraduate Level"
+  },
+  "repeated": [],
+  "error": null,
+  "script_ok": true,
+  "roman_ok": true,
+  "reply": "Tumhala college sathi scholarship sathi ajun kahi yojanayen aahet:\n\n1. **PM-YASASVI: Top Class College Education for OBC, EBC and DNT Students** [#746]\n   - He yojana OBC, EBC aani DNT students sathi aahe je top-class institutions madhe admission ghetat.\n   - Labh: Full tuition aani non-refundable charges, ₹3,000 monthly living expenses, aani ₹5,000 yearly books sathi.\n   - Mukhy condition: Family income ₹2.50 lakh varshik, aani notified institution madhe admission.\n\n2. **Establishment of new Government Nursing Colleges affiliated with Government Medical Colleges** [#972]\n   - He yojana nursing education sudharanya sathi government nursing colleges sthapan karayla aahe.\n   - Mukhy condition: Nursing college aani Government Medical College ekach campus madhe asava, aani 2950 sq. meters space available asava.\n\n3. **National Talent Scholarship Undergraduate** [#734]\n   - He scholarship agriculture aani allied disciplines madhe Bachelor's students sathi aahe.\n   - Labh: ₹3,000 mahine, initial ek varsh sathi, satisfactory performance paryant renew karu shakal.\n   - Mukhy condition: AIEE madhun admission ghetlelya students, ICAR-funded Agricultural University madhe.\n\n4. **Post-Matric Scholarship for SC students** [#748]\n   - He financial assistance Scheduled Caste students sathi aahe.\n   - Labh: Yearly academic allowance, hosteller sathi ₹13,000, day scholar sathi ₹7,000.\n   - Mukhy condition: Parents'/guardians' income ₹2,50,000 varshik paryant, aani Matriculation pass asava.\n\n5. **Star College Scheme For Strengthening Of Science Education And Training At Undergraduate Level** [#779]\n   - He scheme undergraduate colleges sathi science teaching sudharanya sathi aahe.\n   - Labh: ₹10 lakh one-time funding aani ₹3 lakh yearly for three years.\n   - Mukhy condition: Government or government-aided college asava, adequate faculty aani infrastructure asava.\n\nTumhala ya yojanayencha labh ghyaycha asel tar tumcha district mahit karu shakal ka?"
+ },
+ {
+  "question": "I am a farmer in Latur. Which schemes help me buy farm equipment?",
+  "more": false,
+  "seconds": 4.969506999943405,
+  "llm_calls": 3,
+  "input": 5740,
+  "cached": 2560,
+  "output": 296,
+  "llm_s": 4.917748800246045,
+  "db_queries": 1,
+  "db_ms": 12.951499782502651,
+  "tools": [
+   [
+    "search_schemes",
+    {
+     "query": "farmer buy farm equipment",
+     "district": "Latur",
+     "personalized": true
+    }
+   ],
+   [
+    "update_user_profile",
+    {
+     "facts": [
+      {
+       "name": "occupation",
+       "value": "farmer"
+      },
+      {
+       "name": "district",
+       "value": "Latur"
+      }
+     ]
+    }
+   ]
+  ],
+  "schemes": {
+   "818": "Sub-mission On Agriculture Mechanization",
+   "273": "National Mission on Natural Farming",
+   "1003": "Entrepreneurship Development through Goat and Sheep Farming"
+  },
+  "repeated": [],
+  "error": null,
+  "script_ok": true,
+  "roman_ok": null,
+  "reply": "Here are some schemes that can help you as a farmer in Latur to buy farm equipment:\n\n1. **Sub-mission On Agriculture Mechanization** [#818]\n   - Offers subsidies on agricultural machinery and support for custom hiring.\n   - Benefits include 50% to 80% subsidy on machinery and hiring assistance.\n   - Applicable to landholding farmers' families, SHGs, and cooperatives; priority for financially weak farmers.\n\n2. **National Mission on Natural Farming** [#273]\n   - Promotes natural farming with financial assistance and training.\n   - Provides ₹15,000 per hectare for on-farm input production over three years.\n   - Open to all farmers in India.\n\n3. **Entrepreneurship Development through Goat and Sheep Farming** [#1003]\n   - Assistance for goat/sheep farming units, including equipment.\n   - Offers 50% assistance for General and 75% for SC/ST beneficiaries.\n   - Requires at least one acre of land and relevant training or experience.\n\nFor more details, please check the official pages of these schemes. You may want to confirm the application status as it is not recorded."
+ },
+ {
+  "question": "I am 45 years old and belong to a Scheduled Caste. Any others?",
+  "more": true,
+  "seconds": 5.983567300019786,
+  "llm_calls": 2,
+  "input": 4508,
+  "cached": 1280,
+  "output": 447,
+  "llm_s": 5.9230738000478595,
+  "db_queries": 1,
+  "db_ms": 27.431500144302845,
+  "tools": [
+   [
+    "update_user_profile",
+    {
+     "facts": [
+      {
+       "name": "age",
+       "value": "45"
+      },
+      {
+       "name": "category",
+       "value": "sc"
+      }
+     ]
+    }
+   ],
+   [
+    "search_schemes",
+    {
+     "query": "farmer farm equipment",
+     "personalized": true,
+     "more": true
+    }
+   ]
+  ],
+  "schemes": {
+   "267": "Mission on Integrated Development of Horticulture- NHM and HMNEH",
+   "321": "Large cardamom Irrigation Land Development : Irrigation equipment (nos)",
+   "50": "Financial assistance for the purchase of fishing equipment",
+   "289": "Pradhan Mantri Krishi Sinchayee Yojana: Per Drop More Crop",
+   "54": "Advance Assistance to Farmers in Drought-Affected Talukas"
+  },
+  "repeated": [],
+  "error": null,
+  "script_ok": true,
+  "roman_ok": null,
+  "reply": "Here are some additional schemes that can assist you as a farmer in Latur:\n\n1. **Mission on Integrated Development of Horticulture- NHM and HMNEH** [#267]\n   - Supports holistic horticulture growth, including mechanization.\n   - Offers assistance for various components, with a maximum of ₹25,00,000 per project.\n   - Eligibility depends on specific beneficiary categories for different components.\n\n2. **Large Cardamom Irrigation Land Development: Irrigation Equipment** [#321]\n   - Provides subsidies on irrigation equipment for large cardamom growers.\n   - Offers 75% subsidy up to ₹20,000 for SC/ST farmers.\n   - Limited to large cardamom growers in specific regions; check land and crop type.\n\n3. **Financial Assistance for the Purchase of Fishing Equipment** [#50]\n   - Subsidy for buying fishing nets and small boats.\n   - Offers 50% of project cost up to ₹2,50,000 for boats.\n   - Requires membership in fisheries cooperative societies.\n\n4. **Pradhan Mantri Krishi Sinchayee Yojana: Per Drop More Crop** [#289]\n   - Improves water use efficiency through drip and sprinkler irrigation.\n   - Provides 55% assistance for small and marginal farmers, up to 5 hectares.\n   - Requires Aadhaar details and purchase of BIS-marked systems.\n\n5. **Advance Assistance to Farmers in Drought-Affected Talukas** [#54]\n   - Offers ₹5,000 advance financial assistance for farmers in drought-affected areas.\n   - Applicable for the 2026 Kharif season in declared drought-affected talukas.\n   - Final eligibility depends on government resolution.\n\nPlease check the official pages for more details and to confirm the application status, as it is not recorded."
+ },
+ {
+  "question": "मी पालघरमधील आदिवासी महिला आहे. माझ्यासाठी कोणत्या योजना आहेत?",
+  "more": false,
+  "seconds": 6.75499050016515,
+  "llm_calls": 3,
+  "input": 5210,
+  "cached": 3968,
+  "output": 513,
+  "llm_s": 6.694770700065419,
+  "db_queries": 1,
+  "db_ms": 16.662999987602234,
+  "tools": [
+   [
+    "search_schemes",
+    {
+     "query": "आदिवासी महिला",
+     "personalized": true,
+     "district": "Palghar"
+    }
+   ],
+   [
+    "search_schemes",
+    {
+     "query": "tribal women",
+     "personalized": true,
+     "district": "Palghar"
+    }
+   ]
+  ],
+  "schemes": {
+   "1031": "To implement the Thakkar Bappa tribal settlement improvement program.",
+   "467": "Vocational Training in Tribal Areas",
+   "486": "Institutional Support for Development and Marketing of Tribal Products/Produce",
+   "252": "PM Janjati Adivasi Nyaya Maha Abhiyan (PM JANMAN)",
+   "301": "Pradhan Mantri Janjatiya Vikas Mission (PMJVM)"
+  },
+  "repeated": [],
+  "error": null,
+  "script_ok": true,
+  "roman_ok": null,
+  "reply": "तुमच्यासाठी काही योजना आहेत:\n\n1. **ठक्कर बाप्पा आदिवासी वसाहत सुधारणा कार्यक्रम** [#1031]\n   - या योजनेत आदिवासी वसाहतींच्या सुधारणा कार्यांसाठी निधी दिला जातो.\n   - स्थानिकांना रोजगार आणि वाहतूक सुविधा प्रदान करणे.\n   - फक्त पालघर जिल्ह्यातील स्थानिक आदिवासी रहिवाशांसाठी.\n\n2. **आदिवासी क्षेत्रांमध्ये व्यावसायिक प्रशिक्षण** [#467]\n   - अनुसूचित जमाती आणि PTG तरुणांसाठी व्यावसायिक प्रशिक्षण देण्यासाठी पात्र संस्थांना अनुदान.\n   - 100% अनुदान, प्रति प्रशिक्षणार्थी ₹30,000 वार्षिक.\n   - राज्य सरकारे, शैक्षणिक संस्था आणि NGOs यांना पात्रता.\n\n3. **आदिवासी उत्पादनांचे विकास आणि विपणनासाठी संस्थात्मक समर्थन** [#486]\n   - आदिवासी उत्पादनांचे विपणन आणि विकास करणाऱ्या संस्थांना समर्थन.\n   - विपणन हस्तक्षेप, प्रशिक्षण आणि कौशल्य विकास.\n   - TRIFED आणि इतर ओळखलेल्या संस्थांसाठी.\n\n4. **पीएम जनजातीय आदिवासी न्याय महाअभियान (PM JANMAN)** [#252]\n   - विशेषतः संवेदनशील आदिवासी गटांच्या सामाजिक-आर्थिक स्थिती सुधारण्यासाठी.\n   - पक्के घर, रस्ते, पिण्याचे पाणी, मोबाइल वैद्यकीय युनिट्स.\n   - PVTG समुदायाचा सदस्य असावा लागतो.\n\n5. **प्रधानमंत्री जनजातीय विकास मिशन (PMJVM)** [#301]\n   - आदिवासी जीवनमान सुधारण्यासाठी लघु वन उत्पादनांचे मूल्यवर्धन.\n   - MSP खरेदी, प्रशिक्षण, ब्रँडिंग आणि ई-कॉमर्स समर्थन.\n   - आदिवासी लाभार्थ्यांसाठी, स्वयं सहाय्य गटात सामील होणे आवश्यक.\n\nतुम्हाला अधिक माहिती हवी असल्यास, कृपया अधिक तपशील विचारू शकता."
+ },
+ {
+  "question": "अजून योजना दाखवा",
+  "more": true,
+  "seconds": 6.656249300111085,
+  "llm_calls": 3,
+  "input": 6737,
+  "cached": 4352,
+  "output": 586,
+  "llm_s": 6.598596699768677,
+  "db_queries": 1,
+  "db_ms": 34.59260007366538,
+  "tools": [
+   [
+    "search_schemes",
+    {
+     "query": "आदिवासी महिला",
+     "more": true
+    }
+   ],
+   [
+    "search_schemes",
+    {
+     "query": "tribal women",
+     "more": true
+    }
+   ]
+  ],
+  "schemes": {
+   "540": "Scheme of Grant-in-Aid to Voluntary Organisations Working for the Welfare of Scheduled Tribes",
+   "332": "Pradhan Mantri Vanbandhu Kalyan Yojana",
+   "824": "Internship Programme for Women Students / Scholars / Social Activists / Teachers",
+   "900": "Women Self-Employment Interest Refund Scheme",
+   "906": "Women Self-Employment Interest Repayment Scheme"
+  },
+  "repeated": [],
+  "error": null,
+  "script_ok": true,
+  "roman_ok": null,
+  "reply": "तुमच्यासाठी आणखी काही योजना आहेत:\n\n1. **अनुसूचित जमातींच्या कल्याणासाठी कार्यरत स्वयंसेवी संस्थांना अनुदान योजना** [#540]\n   - अनुसूचित जमातींसाठी कल्याणकारी प्रकल्प चालवणाऱ्या स्वयंसेवी संस्थांना अनुदान.\n   - शिक्षण, आरोग्य आणि उपजीविकेसाठी प्रकल्प अनुदान.\n   - नोंदणीकृत स्वयंसेवी संस्था असावी लागते, तीन वर्षांचा अनुभव आवश्यक.\n\n2. **प्रधानमंत्री वनबंधु कल्याण योजना** [#332]\n   - आदिवासी विकास योजना, गाव विकास, PVTG समर्थन, शिष्यवृत्त्या, संशोधन, उपजीविका आणि निवासी शाळा.\n   - प्रत्येक गावासाठी ₹20,38,000; PVTG सुविधांचा समावेश.\n   - शिष्यवृत्त्या: ST विद्यार्थ्यांसाठी, वार्षिक उत्पन्न ₹2,50,000 पर्यंत.\n\n3. **महिला विद्यार्थ्यांसाठी इंटर्नशिप कार्यक्रम** [#824]\n   - ग्रामीण भारतातील महिलांसाठी दोन महिन्यांची इंटर्नशिप, स्टायपेंड, प्रवास परतफेड आणि हॉस्टेल सुविधा.\n   - प्रति महिना ₹20,000 स्टायपेंड; दिल्लीमध्ये हॉस्टेल.\n   - 21 ते 40 वर्षे वयाच्या महिलांसाठी, शैक्षणिक संस्थेत असलेल्या.\n\n4. **महिला स्व-उत्पादन व्याज परतफेड योजना** [#900]\n   - तळी समुदायाच्या महिलांच्या स्वयं-सहाय्य गटांसाठी बँक कर्जावर व्याज परतफेड.\n   - 12% व्याजाच्या मर्यादेत, 5 वर्षांपर्यंत व्याज परतफेड.\n   - महिलांचे वय 18 ते 60 वर्षे असावे लागते.\n\n5. **महिला स्व-उत्पादन व्याज परतफेड योजना (शिंपी समुदाय)** [#906]\n   - शिंपी समुदायाच्या महिलांच्या स्वयं-सहाय्य गटांसाठी बँक कर्जावर व्याज परतफेड.\n   - 12% व्याजाच्या मर्यादेत, 5 वर्षांपर्यंत व्याज परतफेड.\n   - महिलांचे वय 18 ते 60 वर्षे असावे लागते.\n\nतुम्हाला अधिक माहिती हवी असल्यास, कृपया विचारू शकता."
+ },
+ {
+  "question": "I need a loan for my dairy business in Nashik.",
+  "more": false,
+  "seconds": 5.2308720999863,
+  "llm_calls": 3,
+  "input": 5262,
+  "cached": 1280,
+  "output": 319,
+  "llm_s": 5.165307199815288,
+  "db_queries": 1,
+  "db_ms": 17.785999923944473,
+  "tools": [
+   [
+    "search_schemes",
+    {
+     "query": "dairy business loan",
+     "district": "Nashik",
+     "personalized": false
+    }
+   ],
+   [
+    "update_user_profile",
+    {
+     "facts": [
+      {
+       "name": "district",
+       "value": "Nashik"
+      },
+      {
+       "name": "business_type",
+       "value": "dairy"
+      }
+     ]
+    }
+   ]
+  ],
+  "schemes": {
+   "884": "Utkarsh Loan Scheme",
+   "1008": "Interest Subsidy for Livestock and Poultry Entrepreneurship Loans",
+   "1012": "Pradhan Mantri Mudra Yojana (PMMY)"
+  },
+  "repeated": [],
+  "error": null,
+  "script_ok": true,
+  "roman_ok": null,
+  "reply": "Here are some loan schemes that can help you with your dairy business in Nashik:\n\n1. **Utkarsh Loan Scheme** [#884]\n   - Designed for Charmakar community beneficiaries for business projects.\n   - Offers a term loan of ₹10,00,000 to ₹50,00,000, covering 90% of the project cost, with a 9% interest rate and a repayment period of 7 years.\n   - Check if you belong to the Charmakar community.\n\n2. **Interest Subsidy for Livestock and Poultry Entrepreneurship Loans** [#1008]\n   - Aimed at supporting livestock and poultry projects.\n   - Provides a 4 percentage-point interest concession on bank loans, applicable for loans up to ₹4 lakh.\n   - Confirm eligibility with the Department of Animal Husbandry and Dairying.\n\n3. **Pradhan Mantri Mudra Yojana (PMMY)** [#1012]\n   - A central government scheme for micro and small businesses.\n   - Offers collateral-free loans to start or expand business activities.\n   - Ensure you meet the criteria for micro and small business owners.\n\nFor the next step, I recommend checking the official pages of these schemes for more details and to confirm your eligibility."
+ },
+ {
+  "question": "Which scholarships are there for OBC students after 12th?",
+  "more": false,
+  "seconds": 5.824334400007501,
+  "llm_calls": 2,
+  "input": 5003,
+  "cached": 2944,
+  "output": 529,
+  "llm_s": 5.755622500088066,
+  "db_queries": 1,
+  "db_ms": 25.14470019377768,
+  "tools": [
+   [
+    "search_schemes",
+    {
+     "query": "OBC scholarships after 12th",
+     "personalized": true
+    }
+   ]
+  ],
+  "schemes": {
+   "515": "Centrally Sponsored Scheme of Post-Matric Scholarship for OBC Students for studying in India",
+   "745": "PM-YASASVI: Post-Matric Scholarship for OBC, EBC and DNT Students",
+   "784": "Scholarships for Higher Education for Young Achievers Scheme (SHREYAS)  (OBC & Others)",
+   "532": "Centrally Sponsored Scheme of Pre-matric Scholarship to Other Backward Classes (OBC) for Studies in India",
+   "667": "Educational Assistance to the 10th to 12th Students"
+  },
+  "repeated": [],
+  "error": null,
+  "script_ok": true,
+  "roman_ok": null,
+  "reply": "Here are some scholarships available for OBC students after 12th:\n\n1. **Centrally Sponsored Scheme of Post-Matric Scholarship for OBC Students** [#515]\n   - Supports OBC students in post-matric or post-secondary studies in India.\n   - Offers a monthly maintenance allowance ranging from ₹160 to ₹750, along with other educational expenses.\n   - Must be an Indian national, studying in a recognized institution, with a family income limit of ₹1.50 lakh per year.\n\n2. **PM-YASASVI: Post-Matric Scholarship for OBC, EBC and DNT Students** [#745]\n   - Aimed at OBC, EBC, and DNT students with a family income up to ₹2.50 lakh per year.\n   - Provides yearly benefits ranging from ₹5,000 to ₹20,000, plus a Freeship Card for admission without advance fees.\n   - Must have passed matriculation and be pursuing recognized post-matric courses.\n\n3. **Scholarships for Higher Education for Young Achievers Scheme (SHREYAS)** [#784]\n   - Offers research fellowships for OBC M.Phil./Ph.D. students and interest subsidies on overseas education loans.\n   - Provides ₹31,000 per month for JRF and ₹35,000 for SRF, along with additional benefits.\n   - Must have qualified UGC NET-JRF or CSIR-UGC NET-JRF and be enrolled in a regular full-time M.Phil./Ph.D. program.\n\n4. **Centrally Sponsored Scheme of Pre-matric Scholarship to Other Backward Classes (OBC)** [#532]\n   - Provides financial support for school-going children of poorer OBC parents.\n   - Offers ₹500 per month for hostellers and ₹100 per month for day scholars.\n   - Family income must not exceed ₹2.50 lakh per annum, and students must maintain at least 60% attendance.\n\n5. **Educational Assistance to the 10th to 12th Students** [#667]\n   - Offers ₹10,000 educational assistance for families of registered construction workers.\n   - The child must have passed the 10th or 12th standard with at least 50% marks.\n   - Parents or guardians should be registered with the Maharashtra Building and Other Construction Workers Welfare Board.\n\nFor the next step, please check the official pages of these scholarships for more details and to confirm your eligibility."
+ },
+ {
+  "question": "Show me more schemes.",
+  "more": true,
+  "seconds": 5.734729599906132,
+  "llm_calls": 2,
+  "input": 5969,
+  "cached": 1536,
+  "output": 539,
+  "llm_s": 5.677031199913472,
+  "db_queries": 1,
+  "db_ms": 44.59200007840991,
+  "tools": [
+   [
+    "search_schemes",
+    {
+     "more": true,
+     "personalized": true
+    }
+   ]
+  ],
+  "schemes": {
+   "756": "PM-YASASVI: Pre-Matric Scholarship for OBC, EBC and DNT Students",
+   "662": "Educational Assistance to the Children of the Registered Worker Studying in 11th and 12th Standard",
+   "747": "PM-YASASVI: Top Class School Education for OBC, EBC and DNT Students",
+   "720": "National Fellowship For OBC Students",
+   "746": "PM-YASASVI: Top Class College Education for OBC, EBC and DNT Students"
+  },
+  "repeated": [],
+  "error": null,
+  "script_ok": true,
+  "roman_ok": null,
+  "reply": "Here are more scholarship schemes available for OBC students after 12th:\n\n1. **PM-YASASVI: Pre-Matric Scholarship for OBC, EBC and DNT Students** [#756]\n   - Supports OBC, EBC, and DNT students in Class IX and X in Government Schools.\n   - Provides a consolidated academic allowance of ₹4,000 per annum.\n   - Must be an Indian national with a family income up to ₹2.5 lakh per year and at least 75% attendance in the previous year.\n\n2. **Educational Assistance to the Children of the Registered Worker Studying in 11th and 12th Standard** [#662]\n   - Financial assistance of ₹10,000 per year for children and wives of registered construction workers.\n   - Must be studying in 11th or 12th standard.\n   - The parent or spouse must be a registered construction worker with the Maharashtra board.\n\n3. **PM-YASASVI: Top Class School Education for OBC, EBC and DNT Students** [#747]\n   - Aimed at meritorious OBC, EBC, and DNT students in identified Top Class Schools from Class 9 to 12.\n   - Offers tuition, hostel, and other school-required charges up to ₹75,000 per year (Classes 9-10) or ₹1,25,000 per year (Classes 11-12).\n   - Family income must be below ₹2.5 lakh per year.\n\n4. **National Fellowship For OBC Students** [#720]\n   - UGC fellowship for OBC students qualifying UGC NET-JRF or CSIR NET-JRF to pursue full-time M.Phil./Ph.D.\n   - Provides ₹31,000 per month for JRF and ₹35,000 for SRF, along with contingency allowances.\n   - Must qualify UGC NET-JRF or CSIR NET-JRF and be enrolled in a recognized institution.\n\n5. **PM-YASASVI: Top Class College Education for OBC, EBC and DNT Students** [#746]\n   - Fully funded scholarship for OBC, EBC, and DNT students admitted to notified top-class institutions.\n   - Covers full tuition and non-refundable charges, along with living expenses and assistance for books and a computer/laptop.\n   - Family income must be up to ₹2.5 lakh per year.\n\nFor the next step, please check the official pages of these scholarships for more details and to confirm your eligibility."
+ },
+ {
+  "question": "Which pension or support schemes are there for widows in Beed?",
+  "more": false,
+  "seconds": 5.761387899983674,
+  "llm_calls": 2,
+  "input": 3709,
+  "cached": 2560,
+  "output": 488,
+  "llm_s": 5.688068199902773,
+  "db_queries": 1,
+  "db_ms": 25.88959992863238,
+  "tools": [
+   [
+    "search_schemes",
+    {
+     "query": "widow pension support",
+     "district": "Beed"
+    }
+   ]
+  ],
+  "schemes": {
+   "193": "Indira Gandhi National Widow Pension Scheme",
+   "551": "Indira Gandhi National Widow Pension Scheme (Maharashtra)",
+   "548": "Financial Assistance for Widow or Widower of Registered Construction Worker",
+   "231": "Swatantrata Sainik Samman Pension Scheme",
+   "342": "AFFDF-Financial Assistance For Treatment Of Serious Diseases To Non Pensioner Ex-Servicemen (All Ranks)/Widows"
+  },
+  "repeated": [],
+  "error": null,
+  "script_ok": true,
+  "roman_ok": null,
+  "reply": "Here are some pension and support schemes available for widows in Beed:\n\n1. **Indira Gandhi National Widow Pension Scheme** [#193]\n   - Provides social security to widows from below-poverty-line households.\n   - Benefit: ₹300 per month for widows aged 40 to 79; ₹500 for those aged 80 and above.\n   - Condition: Must be a widow aged 40 to 79 from a BPL household.\n\n2. **Indira Gandhi National Widow Pension Scheme (Maharashtra)** [#551]\n   - Offers a monthly pension of ₹1500 for widows aged 40 to 79 from BPL families in Maharashtra.\n   - Benefit: ₹1500 per month (₹300 from the central government and ₹1200 from the state).\n   - Condition: Must be a widow resident of Maharashtra, aged 40 to 79, belonging to a BPL family.\n\n3. **Financial Assistance for Widow or Widower of Registered Construction Worker** [#548]\n   - Provides ₹24,000 per year for up to 5 years to the widow or widower of a registered construction worker.\n   - Benefit: ₹24,000 per annum for up to 5 years.\n   - Condition: Must be the widow or widower of a deceased construction worker registered with the Board.\n\n4. **Swatantrata Sainik Samman Pension Scheme** [#231]\n   - Pension for living freedom fighters and eligible dependents of deceased freedom fighters.\n   - Benefit: Monthly basic pension varies based on eligibility, up to ₹30,900.\n   - Condition: Must meet specific criteria related to freedom fighting.\n\n5. **AFFDF-Financial Assistance For Treatment Of Serious Diseases To Non Pensioner Ex-Servicemen (All Ranks)/Widows** [#342]\n   - Medical treatment assistance for serious diseases for non-pensioner ex-servicemen and their widows.\n   - Benefit: Up to ₹1,50,000 for treatment; specific amounts for cancer treatment and dialysis.\n   - Condition: Must be a non-pensioner ex-serviceman or widow, with treatment at an approved government hospital.\n\nFor more details and to confirm eligibility, please check the official pages of these schemes."
+ },
+ {
+  "question": "Any more?",
+  "more": true,
+  "seconds": 5.906405699905008,
+  "llm_calls": 2,
+  "input": 4654,
+  "cached": 3072,
+  "output": 514,
+  "llm_s": 5.8174520002212375,
+  "db_queries": 1,
+  "db_ms": 56.43610004335642,
+  "tools": [
+   [
+    "search_schemes",
+    {
+     "query": "widow support",
+     "more": true,
+     "district": "Beed"
+    }
+   ]
+  ],
+  "schemes": {
+   "438": "RMEWF-Financial Assistance For Vocational Training Of Widows Of ESM",
+   "771": "RMEWF-Financial Assistance For Education Of Children & Widows Of Ex-Servicemen",
+   "353": "RMEWF-Financial Assistance For Medical Treatment Of Ex-Servicemen",
+   "577": "RMEWF-Financial Assistance For Ex-Servicemen In Penury",
+   "813": "NIDHI – Seed Support Program (SSP)"
+  },
+  "repeated": [],
+  "error": null,
+  "script_ok": true,
+  "roman_ok": null,
+  "reply": "Here are some additional support schemes for widows in Beed:\n\n1. **RMEWF-Financial Assistance For Vocational Training Of Widows Of ESM** [#438]\n   - Provides one-time aid for widows of ex-servicemen who complete vocational training.\n   - Benefit: Up to ₹50,000 on successful completion of training.\n   - Condition: Must be a widow of an ex-serviceman of rank up to Havildar or equivalent, and training must be from a recognized institution.\n\n2. **RMEWF-Financial Assistance For Education Of Children & Widows Of Ex-Servicemen** [#771]\n   - Offers an education grant for children of ex-servicemen and widows pursuing postgraduate degrees.\n   - Benefit: ₹1,000 per month for up to 2 eligible children; ₹1,000 per month for widows pursuing a 2-year postgraduate degree.\n   - Condition: Must be a widow or dependent of an ex-serviceman of rank Havildar/equivalent and below.\n\n3. **RMEWF-Financial Assistance For Medical Treatment Of Ex-Servicemen** [#353]\n   - Financial aid for medical expenses of non-pensioner ex-servicemen and their widows.\n   - Benefit: Up to ₹30,000 per year per eligible ex-serviceman or widow.\n   - Condition: Must be a non-pensioner ex-serviceman or widow of rank Havildar/equivalent and below.\n\n4. **RMEWF-Financial Assistance For Ex-Servicemen In Penury** [#577]\n   - Monthly grant for destitute non-pensioner ex-servicemen and their widows.\n   - Benefit: ₹4,000 per month for life.\n   - Condition: Must be a non-pensioner ex-serviceman or widow of rank Havildar/equivalent and below, aged 65 years or older.\n\n5. **NIDHI – Seed Support Program (SSP)** [#813]\n   - Provides seed support to help startups develop and commercialize innovative ideas.\n   - Benefit: Up to ₹100 lakh for deserving startups.\n   - Condition: Open to entrepreneurs, startups, students, researchers, and innovators with innovative ideas.\n\nFor more details and to confirm eligibility, please check the official pages of these schemes."
+ },
+ {
+  "question": "Any more?",
+  "more": true,
+  "seconds": 5.62560739996843,
+  "llm_calls": 2,
+  "input": 5686,
+  "cached": 4096,
+  "output": 502,
+  "llm_s": 5.582707199966535,
+  "db_queries": 1,
+  "db_ms": 32.14040002785623,
+  "tools": [
+   [
+    "search_schemes",
+    {
+     "query": "widow support",
+     "district": "Beed",
+     "more": true
+    }
+   ]
+  ],
+  "schemes": {
+   "889": "Mahila Samridhi Yojana",
+   "534": "RMEWF-Financial Assistance To 100% Disabled Child Of Ex-Servicemen",
+   "424": "Infrastructure and Technology Support",
+   "754": "Prime Minister's Scholarship Scheme for the Wards/Widows of Central Police Force Personnel",
+   "547": "Financial Assistance to Newlyweds under Kanyadan Yojana (Vijabhaj)"
+  },
+  "repeated": [],
+  "error": null,
+  "script_ok": true,
+  "roman_ok": null,
+  "reply": "Here are some more support schemes for widows in Beed:\n\n1. **Mahila Samridhi Yojana** [#889]\n   - A loan scheme with a subsidy for women of the Charmakar community, prioritizing widows and divorcees.\n   - Benefit: Up to ₹1,40,000, including ₹31,000 subsidy and a loan at 4% p.a.\n   - Condition: Must be female and a member of the Charmakar community.\n\n2. **RMEWF-Financial Assistance To 100% Disabled Child Of Ex-Servicemen** [#534]\n   - Financial assistance for ex-servicemen or their widows caring for a 100% disabled child.\n   - Benefit: ₹3,000 per month per child, paid annually.\n   - Condition: Child must be a legitimate offspring of the ex-serviceman or widow and 100% disabled; requires recommendation by the Zila Sainik Board.\n\n3. **Infrastructure and Technology Support** [#424]\n   - Supports handicraft infrastructure through funding for Urban Haats.\n   - Benefit: Up to ₹800 lakh for new Urban Haats; 90% funding in certain regions.\n   - Condition: Local statutory bodies or cooperatives with a minimum audited annual turnover of ₹1.5 crore.\n\n4. **Prime Minister's Scholarship Scheme for the Wards/Widows of Central Police Force Personnel** [#754]\n   - Monthly scholarship for wards and widows of Central Police Force personnel pursuing a first professional degree.\n   - Benefit: ₹1,250 per month for boys and ₹1,500 for girls.\n   - Condition: Must be a ward/widow of personnel who died in service or were disabled on duty; requires at least 60% in 10+2.\n\n5. **Financial Assistance to Newlyweds under Kanyadan Yojana (Vijabhaj)** [#547]\n   - Assistance of ₹10,000 for eligible couples marrying at mass ceremonies.\n   - Benefit: ₹10,000 to couples; ₹2,000 to organizers of such ceremonies.\n   - Condition: Bride and groom must be Maharashtra residents; admissible only for first marriages or a widow's second marriage.\n\nFor more details and to confirm eligibility, please check the official pages of these schemes."
+ },
+ {
+  "question": "Who is eligible for the PMEGP scheme?",
+  "more": false,
+  "seconds": 3.0747271000873297,
+  "llm_calls": 2,
+  "input": 3975,
+  "cached": 2560,
+  "output": 193,
+  "llm_s": 3.0086948997341096,
+  "db_queries": 1,
+  "db_ms": 20.140599925071,
+  "tools": [
+   [
+    "search_schemes",
+    {
+     "query": "PMEGP eligibility"
+    }
+   ]
+  ],
+  "schemes": {
+   "203": "Prime Minister's Employment Generation Programme"
+  },
+  "repeated": [],
+  "error": null,
+  "script_ok": true,
+  "roman_ok": null,
+  "reply": "The eligibility for the Prime Minister's Employment Generation Programme (PMEGP) is as follows:\n\n1. **Age**: Must be above 18 years.\n2. **Income**: No income ceiling.\n3. **Education**: VIII standard pass is required for projects above ₹10 lakh (manufacturing) or ₹5 lakh (business/service).\n4. **Project Type**: Only new projects are eligible under PMEGP. Upgradation requires certain conditions, including timely repayment of the first loan and a profitable unit with growth potential.\n5. **Exclusions**: Existing or previously government-subsidised units, more than one person per family (self and spouse), and activities on the negative list (like slaughtered meat, intoxicants, etc.) are not eligible.\n\nFor more details, you can check the official page. [#203]"
+ },
+ {
+  "question": "PMEGP madhe kiti subsidy milte?",
+  "more": false,
+  "seconds": 2.6540119000710547,
+  "llm_calls": 2,
+  "input": 3963,
+  "cached": 2560,
+  "output": 148,
+  "llm_s": 2.584991700015962,
+  "db_queries": 1,
+  "db_ms": 26.4270999468863,
+  "tools": [
+   [
+    "search_schemes",
+    {
+     "query": "PMEGP subsidy"
+    }
+   ]
+  ],
+  "schemes": {
+   "203": "Prime Minister's Employment Generation Programme"
+  },
+  "repeated": [],
+  "error": null,
+  "script_ok": true,
+  "roman_ok": true,
+  "reply": "PMEGP (Prime Minister's Employment Generation Programme) madhe subsidy milte:\n\n1. **Prime Minister's Employment Generation Programme** [#203]\n   - He yojana naye non-farm micro-enterprises sathi ahe.\n   - Subsidy: 15% urban / 25% rural (General) ani 25% urban / 35% rural (Special Category).\n   - 18 varshacha ahe asne garjeche ahe, ani VIII standard pass asne lagel.\n\nYojanebadhal adhik mahiti sathi, krupaya official page var jaa."
+ },
+ {
+  "question": "विधवा पेन्शन योजनेसाठी पात्रता काय आहे?",
+  "more": false,
+  "seconds": 6.1212675999850035,
+  "llm_calls": 2,
+  "input": 3664,
+  "cached": 2560,
+  "output": 575,
+  "llm_s": 6.073855000082403,
+  "db_queries": 1,
+  "db_ms": 17.917799996212125,
+  "tools": [
+   [
+    "search_schemes",
+    {
+     "query": "widow pension scheme"
+    }
+   ]
+  ],
+  "schemes": {
+   "193": "Indira Gandhi National Widow Pension Scheme",
+   "551": "Indira Gandhi National Widow Pension Scheme (Maharashtra)",
+   "548": "Financial Assistance for Widow or Widower of Registered Construction Worker",
+   "231": "Swatantrata Sainik Samman Pension Scheme",
+   "593": "Indira Gandhi National Disability Pension Scheme"
+  },
+  "repeated": [],
+  "error": null,
+  "script_ok": true,
+  "roman_ok": null,
+  "reply": "तुमच्यासाठी खालील विधवा पेन्शन योजनांची माहिती आहे:\n\n1. **इंदिरा गांधी राष्ट्रीय विधवा पेन्शन योजना** [#193]\n   - ही योजना गरीब कुटुंबातील विधवांसाठी आहे.\n   - ₹300 प्रति महिना (40 ते 79 वर्षे वयाच्या विधवांसाठी) आणि 80 वर्षांवरील विधवांसाठी ₹500 प्रति महिना.\n   - अर्जदार विधवा असावा आणि 40 ते 79 वर्षे वयाचा असावा, तसेच गरीबी रेषेखालील कुटुंबात असावा.\n\n2. **इंदिरा गांधी राष्ट्रीय विधवा पेन्शन योजना (महाराष्ट्र)** [#551]\n   - महाराष्ट्रातील गरीबी रेषेखालील विधवांसाठी मासिक पेन्शन.\n   - ₹1500 प्रति महिना (केंद्र सरकारकडून ₹300 आणि राज्य सरकारकडून ₹1200).\n   - अर्जदार महाराष्ट्राचा रहिवासी असावा, 40 ते 79 वर्षे वयाचा असावा आणि गरीबी रेषेखालील कुटुंबात असावा.\n\n3. **नोंदणीकृत बांधकाम कामगाराच्या विधवा किंवा विधुरासाठी आर्थिक सहाय्य** [#548]\n   - नोंदणीकृत बांधकाम कामगाराच्या मृत्यू झालेल्या विधवा किंवा विधुरासाठी.\n   - ₹24,000 प्रति वर्ष, 5 वर्षांपर्यंत.\n   - अर्जदार नोंदणीकृत बांधकाम कामगाराचा विधवा किंवा विधुर असावा.\n\n4. **स्वातंत्र्य सैनिक सन्मान पेन्शन योजना** [#231]\n   - स्वातंत्र्य संग्रामातील लढ्यात भाग घेतलेल्या व्यक्तींसाठी.\n   - मासिक मूलभूत पेन्शन ₹30,000 पर्यंत.\n   - अर्जदार स्वातंत्र्य संग्रामात भाग घेतलेला असावा.\n\n5. **इंदिरा गांधी राष्ट्रीय अपंग पेन्शन योजना** [#593]\n   - गंभीर अपंग असलेल्या व्यक्तींसाठी.\n   - ₹300 प्रति महिना (18 ते 79 वर्षे वयाच्या व्यक्तींसाठी) आणि 80 वर्षांवरील व्यक्तींसाठी ₹500 प्रति महिना.\n   - अर्जदार भारताचा रहिवासी असावा, 18 वर्षे किंवा त्याहून अधिक वयाचा असावा आणि 80% किंवा त्याहून अधिक अपंगत्व असावा.\n\nतुम्हाला अधिक माहिती हवी असल्यास, कृपया तुमचा जिल्हा सांगा."
+ },
+ {
+  "question": "My son is 60 percent disabled and we live in Nagpur. What financial help is available?",
+  "more": false,
+  "seconds": 6.164488299982622,
+  "llm_calls": 2,
+  "input": 4322,
+  "cached": 1280,
+  "output": 522,
+  "llm_s": 6.097636700142175,
+  "db_queries": 1,
+  "db_ms": 30.109999934211373,
+  "tools": [
+   [
+    "update_user_profile",
+    {
+     "facts": [
+      {
+       "name": "disability_percent",
+       "value": "60"
+      },
+      {
+       "name": "district",
+       "value": "Nagpur"
+      }
+     ]
+    }
+   ],
+   [
+    "search_schemes",
+    {
+     "query": "financial help for disabled",
+     "personalized": true
+    }
+   ]
+  ],
+  "schemes": {
+   "544": "Financial Assistance For Aids And Appliances For Disabled Persons",
+   "443": "Financial Assistance To Self-Employment For Trained Disabled Persons",
+   "100": "Financial Assistance To Disabled For Self Employment",
+   "519": "Scheme Of Assistance To Disabled Persons For Purchase/Fitting Of Aids/Appliances",
+   "337": "Financial Assistance For Procuring Mobility Equipment To Disabled Ex-Servicemen (All Ranks)"
+  },
+  "repeated": [],
+  "error": null,
+  "script_ok": true,
+  "roman_ok": null,
+  "reply": "Here are some financial assistance schemes available for your son, who is 60% disabled and resides in Nagpur:\n\n1. **Financial Assistance For Aids And Appliances For Disabled Persons** [#544]\n   - This scheme provides assistance for purchasing aids and appliances for persons with disabilities.\n   - Benefits include up to ₹3,000 for items like hearing aids, crutches, and wheelchairs.\n   - Eligibility requires a disability of 40% or above and verification of monthly income.\n\n2. **Financial Assistance To Self-Employment For Trained Disabled Persons** [#443]\n   - This scheme offers ₹1,000 to trained persons with disabilities to buy tools or equipment for self-employment.\n   - It supports those who have completed vocational training at a recognized institution.\n   - Eligibility includes having a disability of 40% or more and completion of vocational training.\n\n3. **Financial Assistance To Disabled For Self Employment** [#100]\n   - This scheme provides up to ₹1.5 lakh for self-employment, with 80% as a loan and 20% as a subsidy.\n   - It targets unemployed persons with disabilities aged 18 to 50 years with an annual income below ₹1,00,000.\n   - Eligibility requires verification of age and annual income.\n\n4. **Scheme Of Assistance To Disabled Persons For Purchase/Fitting Of Aids/Appliances** [#519]\n   - This central scheme helps obtain modern aids and appliances, with full assistance for devices up to ₹15,000.\n   - It is available for individuals with a monthly income not exceeding ₹30,000.\n   - Eligibility includes having a disability certificate and no prior assistance for the same purpose in the last three years.\n\n5. **Financial Assistance For Procuring Mobility Equipment To Disabled Ex-Servicemen (All Ranks)** [#337]\n   - This scheme provides financial assistance for mobility equipment for ex-servicemen with disabilities.\n   - Benefits include up to ₹1,00,000 for eligible mobility equipment.\n   - Eligibility requires being an ex-serviceman with a disability of 50% or more.\n\nNext, please confirm your son's age and annual income to check eligibility for the relevant schemes."
+ },
+ {
+  "question": "Which capital subsidies can a new manufacturing MSME in Pune get?",
+  "more": false,
+  "seconds": 5.739869500044733,
+  "llm_calls": 2,
+  "input": 3833,
+  "cached": 2560,
+  "output": 441,
+  "llm_s": 5.670204800320789,
+  "db_queries": 1,
+  "db_ms": 28.767900075763464,
+  "tools": [
+   [
+    "search_schemes",
+    {
+     "query": "capital subsidy new manufacturing MSME",
+     "district": "Pune",
+     "personalized": false
+    }
+   ]
+  ],
+  "schemes": {
+   "91": "Special Credit Linked Capital Subsidy Scheme (SCLCSS) for Scheduled Caste/Scheduled Tribe",
+   "111": "Scheme for Promotion of Manufacturing of Electronic Components and Semiconductors (SPECS)",
+   "167": "Design Scheme Under MSME Innovative Scheme",
+   "221": "Amended Technology Upgradation Fund",
+   "695": "Interest Subsidy Eligibility Certificate (ISEC) Scheme"
+  },
+  "repeated": [],
+  "error": null,
+  "script_ok": true,
+  "roman_ok": null,
+  "reply": "As a new manufacturing MSME in Pune, you may be eligible for the following capital subsidies:\n\n1. **Special Credit Linked Capital Subsidy Scheme (SCLCSS) for Scheduled Caste/Scheduled Tribe** [#91]\n   - **Why it fits**: Specifically designed for SC/ST enterprises.\n   - **Benefit**: 25% capital subsidy on loans for plant and machinery, capped at ₹25 lakh.\n   - **Condition**: Must have valid Udyam Registration and be SC/ST-owned.\n\n2. **Scheme for Promotion of Manufacturing of Electronic Components and Semiconductors (SPECS)** [#111]\n   - **Why it fits**: Supports manufacturing of electronic components and semiconductors.\n   - **Benefit**: 25% reimbursement on eligible capital expenditure.\n   - **Condition**: Minimum investment varies by category; must propose a single-phase project.\n\n3. **Design Scheme Under MSME Innovative Scheme** [#167]\n   - **Why it fits**: Provides design support for MSMEs.\n   - **Benefit**: Up to 75% of project cost covered, with a maximum of ₹40 lakh.\n   - **Condition**: Must be a registered micro, small, or medium enterprise.\n\n4. **Amended Technology Upgradation Fund** [#221]\n   - **Why it fits**: Supports new machinery in textile manufacturing.\n   - **Benefit**: 15% subsidy (cap ₹30 crore) for garmenting and technical textiles.\n   - **Condition**: Must be registered under the Companies Act or MSME definitions.\n\n5. **Interest Subsidy Eligibility Certificate (ISEC) Scheme** [#695]\n   - **Why it fits**: Offers concessional working capital for khadi institutions.\n   - **Benefit**: Working capital loans at 4% interest.\n   - **Condition**: Must be a khadi institution with a valid Khadi Certificate.\n\nFor more details and to confirm eligibility, please check the official pages of these schemes."
+ },
+ {
+  "question": "महिला बचत गटासाठी कोणत्या कर्ज योजना आहेत?",
+  "more": false,
+  "seconds": 6.78488489985466,
+  "llm_calls": 2,
+  "input": 3931,
+  "cached": 2560,
+  "output": 599,
+  "llm_s": 6.708943499950692,
+  "db_queries": 1,
+  "db_ms": 37.012499989941716,
+  "tools": [
+   [
+    "search_schemes",
+    {
+     "query": "women self-help group loan scheme",
+     "personalized": false
+    }
+   ]
+  ],
+  "schemes": {
+   "906": "Women Self-Employment Interest Repayment Scheme",
+   "932": "Women Self-Employment Interest Refund Scheme",
+   "546": "Vanchit Ikai Samooh aur Vargon ki Aarthik Sahayata Yojana (VISVAS) for Self-Help Groups",
+   "226": "Loan based Scheme for Pay and Use Community Toilets",
+   "886": "Women Empowerment Scheme"
+  },
+  "repeated": [],
+  "error": null,
+  "script_ok": true,
+  "roman_ok": null,
+  "reply": "महिला बचत गटांसाठी काही कर्ज योजना खालीलप्रमाणे आहेत:\n\n1. **महिला स्व-उत्पादन व्याज परतफेड योजना** [#906]\n   - ओबीसी शिंपी समुदायाच्या महिलांसाठी बँक कर्जावर व्याज परतफेड.\n   - १२% व्याजाची परतफेड, ५ वर्षांपर्यंत, बँक प्रमाणपत्रानुसार.\n   - ओबीसी शिंपी समुदायातील महिलांना, वय १८ ते ६०, किमान ५०% महिलांचा समावेश असलेल्या SHG मध्ये असावे.\n\n2. **महिला स्व-उत्पादन व्याज परत योजना** [#932]\n   - ओबीसी गुज्जर समुदायाच्या महिलांसाठी बँक कर्जावर व्याज परतफेड.\n   - १२% व्याजाची परतफेड, ५ वर्षांपर्यंत, नियमित परतफेडीनंतर ₹१ लाख पर्यंत कर्ज.\n   - ओबीसी गुज्जर समुदायातील महिलांना, वय १८ ते ६०, CMRC द्वारे शिफारस केलेल्या SHG मध्ये असावे.\n\n3. **वंचित इकाई समूह आणि वर्गांसाठी आर्थिक सहाय्य योजना (VISVAS)** [#546]\n   - SC, OBC आणि सफाई कामगार SHG साठी कर्जावर ५% व्याज कमी.\n   - ₹१०,००,००० पर्यंत कर्जावर ५% व्याज कमी, DBT द्वारे दिले जाते.\n   - किमान ७०% SC, OBC किंवा सफाई कामगार सदस्य असलेले SHG.\n\n4. **पैसे आणि वापरासाठी सामुदायिक शौचालयांसाठी कर्ज आधारित योजना** [#226]\n   - सफाई कामगार आणि त्यांच्या आश्रितांसाठी ₹२५ लाख पर्यंत कर्ज.\n   - ४% व्याजावर कर्ज, १० वर्षांपर्यंत परतफेड, ६ महिन्यांची मोरटोरियम.\n   - भारतीय नागरिक, वय १८ किंवा त्याहून अधिक, सफाई कामगार किंवा त्यांच्या आश्रित.\n\n5. **महिला सशक्तीकरण योजना** [#886]\n   - चार्माकर समुदायाच्या महिलांसाठी व्यवसाय सुरू करण्यासाठी कर्ज योजना.\n   - ₹५,००,००० पर्यंत कर्ज, ६% व्याजावर NSFDC द्वारे.\n   - महिला आणि चार्माकर समुदायातील सदस्य असावे.\n\nआपल्या जिल्ह्याबद्दल माहिती दिल्यास, अधिक सुसंगत योजना शोधता येतील."
+ },
+ {
+  "question": "Is the PMEGP application open right now?",
+  "more": false,
+  "seconds": 4.466278899926692,
+  "llm_calls": 3,
+  "input": 5398,
+  "cached": 3840,
+  "output": 213,
+  "llm_s": 4.392614200012758,
+  "db_queries": 1,
+  "db_ms": 25.642500026151538,
+  "tools": [
+   [
+    "get_scheme_details",
+    {
+     "scheme_ids": [
+      123
+     ],
+     "sections": [
+      "application"
+     ]
+    }
+   ],
+   [
+    "search_schemes",
+    {
+     "query": "PMEGP"
+    }
+   ]
+  ],
+  "schemes": {
+   "203": "Prime Minister's Employment Generation Programme"
+  },
+  "repeated": [],
+  "error": null,
+  "script_ok": true,
+  "roman_ok": null,
+  "reply": "The application status for the Prime Minister's Employment Generation Programme (PMEGP) is currently not recorded, so I cannot confirm whether applications are open right now.\n\nHere are some details about the PMEGP:\n\n1. **Prime Minister's Employment Generation Programme (PMEGP)** [#203]\n   - **Why it fits**: This scheme is designed to help set up new non-farm micro-enterprises.\n   - **Benefit**: Subsidy of 15% for urban and 25% for rural areas for general category; up to ₹50,00,000 for manufacturing projects.\n   - **Main condition**: Age above 18, and only new projects are eligible.\n\nFor the most accurate and updated information, please check the official page of the scheme. If you have any specific needs or a district in mind, let me know!"
+ },
+ {
+  "question": "Mi Solapur chi mahila aahe, shilai machine sathi yojana aahe ka?",
+  "more": false,
+  "seconds": 3.6459098998457193,
+  "llm_calls": 2,
+  "input": 3759,
+  "cached": 2560,
+  "output": 275,
+  "llm_s": 3.5877730997744948,
+  "db_queries": 1,
+  "db_ms": 13.724099844694138,
+  "tools": [
+   [
+    "search_schemes",
+    {
+     "query": "shilai machine subsidy",
+     "personalized": true,
+     "district": "Solapur"
+    }
+   ]
+  ],
+  "schemes": {
+   "20": "Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom: Post-Harvest Improvement: Spice Slicing machines ( nos)",
+   "91": "Special Credit Linked Capital Subsidy Scheme (SCLCSS) for Scheduled Caste/Scheduled Tribe"
+  },
+  "repeated": [],
+  "error": null,
+  "script_ok": true,
+  "roman_ok": true,
+  "reply": "Tumhi Solapur chi mahila aahe, aani shilai machine sathi kahi yojanayen aahet. Yaa yojanayencha vichar karu ya:\n\n1. **Integrated Scheme for Export Promotion & Quality Improvement in Spices and Research and Development of Cardamom: Post-Harvest Improvement: Spice Slicing machines** [#20]\n   - Yaa yojanene shili machine kharedi sathi sahay milto.\n   - General category sathi 50% unit cost, maximum ₹9,000; NE/SC/ST sathi 75%, maximum ₹13,000.\n   - Spice growing states madhe yeh yojana lagu aahe.\n\n2. **Special Credit Linked Capital Subsidy Scheme (SCLCSS) for Scheduled Caste/Scheduled Tribe** [#91]\n   - SC/ST udyojakana sathi 25% capital subsidy milto.\n   - ₹25 lakh paryant cha cap aahe.\n   - Udyam Registration asel tarach eligible aahet.\n\nYaa yojanayencha adhik mahiti sathi, krupaya official page var jaaun bagha."
+ },
+ {
+  "question": "Write a poem about cricket.",
+  "more": false,
+  "seconds": 1.0139998001977801,
+  "llm_calls": 1,
+  "input": 1365,
+  "cached": 1280,
+  "output": 31,
+  "llm_s": 1.0067088999785483,
+  "db_queries": 0,
+  "db_ms": 0.0,
+  "tools": [],
+  "schemes": {},
+  "repeated": [],
+  "error": null,
+  "script_ok": true,
+  "roman_ok": null,
+  "reply": "I'm here to assist you with government schemes and services in Maharashtra. If you have any questions or need information about specific schemes, feel free to ask!"
+ },
+ {
+  "question": "Which schemes are for me?",
+  "more": false,
+  "seconds": 1.0373567000497133,
+  "llm_calls": 1,
+  "input": 1365,
+  "cached": 1280,
+  "output": 18,
+  "llm_s": 1.0317258001305163,
+  "db_queries": 0,
+  "db_ms": 0.0,
+  "tools": [],
+  "schemes": {},
+  "repeated": [],
+  "error": null,
+  "script_ok": true,
+  "roman_ok": null,
+  "reply": "Please provide your need and district so I can find the relevant government schemes for you."
+ },
+ {
+  "question": "मी लातूरमधील अनुसूचित जातीचा उद्योजक आहे. व्यवसायासाठी कोणत्या योजना आहेत?",
+  "more": false,
+  "seconds": 6.269234900129959,
+  "llm_calls": 3,
+  "input": 6711,
+  "cached": 2560,
+  "output": 511,
+  "llm_s": 6.208318599965423,
+  "db_queries": 1,
+  "db_ms": 17.48119993135333,
+  "tools": [
+   [
+    "search_schemes",
+    {
+     "query": "business scheduled caste entrepreneur",
+     "district": "Latur",
+     "personalized": true
+    }
+   ],
+   [
+    "update_user_profile",
+    {
+     "facts": [
+      {
+       "name": "district",
+       "value": "Latur"
+      },
+      {
+       "name": "category",
+       "value": "sc"
+      },
+      {
+       "name": "occupation",
+       "value": "entrepreneur"
+      }
+     ]
+    }
+   ]
+  ],
+  "schemes": {
+   "2": "Venture Capital Fund for Scheduled Castes",
+   "101": "Scheme of Assistance to State Scheduled Castes Development Corporations",
+   "123": "Credit Enhancement Guarantee Scheme For The Scheduled Castes",
+   "93": "Credit Based Schemes For SC - Term Loan (TL)",
+   "829": "MPBCDC 20% Seed Capital Scheme (Margin Money Scheme)"
+  },
+  "repeated": [],
+  "error": null,
+  "script_ok": true,
+  "roman_ok": null,
+  "reply": "तुम्ही लातूरमधील अनुसूचित जातीचा उद्योजक आहात, त्यामुळे तुमच्यासाठी काही योजना आहेत:\n\n1. **Venture Capital Fund for Scheduled Castes** [#2]\n   - अनुसूचित जातीच्या उद्योजकांसाठी कर्ज किंवा इक्विटी वित्तपुरवठा.\n   - ₹10 लाख ते ₹15 कोटी, 4% व्याज दर.\n   - 51% SC भागीदारी आणि व्यवस्थापन नियंत्रण आवश्यक आहे.\n\n2. **Scheme of Assistance to State Scheduled Castes Development Corporations** [#101]\n   - आर्थिक विकासासाठी मदत, विशेषतः गरीब SC व्यक्तींना.\n   - कमी व्याज दराचे कर्ज, सबसिडी.\n   - SC असणे आणि गरीबी रेषेखालील जीवन आवश्यक आहे.\n\n3. **Credit Enhancement Guarantee Scheme For The Scheduled Castes** [#123]\n   - SC उद्योजकांसाठी कर्ज गॅरंटी.\n   - ₹5 कोटीपर्यंतची गॅरंटी, 100% कर्जासाठी ₹15 लाख ते ₹1 कोटी.\n   - 51% SC मालकी आणि व्यवस्थापन नियंत्रण आवश्यक आहे.\n\n4. **Credit Based Schemes For SC - Term Loan (TL)** [#93]\n   - NSFDC द्वारे SC उद्योजकांसाठी टर्म लोन.\n   - प्रकल्प खर्चाचा 95% पर्यंत कर्ज, व्याज दर 6% ते 9%.\n   - वार्षिक कुटुंब उत्पन्न ₹3 लाखांपर्यंत असावे.\n\n5. **MPBCDC 20% Seed Capital Scheme (Margin Money Scheme)** [#829]\n   - महाराष्ट्रातील SC उद्योजकांसाठी बीज भांडवल.\n   - 75% बँक कर्ज, 20% MPBCDC भांडवल.\n   - वार्षिक कुटुंब उत्पन्न ₹3 लाखांपर्यंत असावे.\n\nतुम्हाला या योजनांपैकी कोणतीही अधिक माहिती हवी असल्यास, कृपया सांगा."
+ }
+]

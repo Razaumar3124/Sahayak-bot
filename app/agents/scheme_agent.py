@@ -10,7 +10,7 @@ from langchain_openai import AzureChatOpenAI
 from app.config import LLM_TEMPERATURE, Settings
 from app.exceptions.errors import ContentBlockedError, LLMUnavailableError, RequestTimeoutError
 from app.logger import log_exception, record_llm_usage
-from app.prompts.agent import MARATHI_REMINDER, system_prompt
+from app.prompts.agent import LANGUAGE_REMINDERS, system_prompt
 from app.tools.definitions import TOOLS
 
 
@@ -51,7 +51,7 @@ class SchemeAgent:
         self, messages: list[AnyMessage], profile: dict[str, Any], allow_tools: bool, language: str
     ) -> AIMessage:
         model = self._with_tools if allow_tools else self._answer_only
-        reminder = [SystemMessage(MARATHI_REMINDER)] if language == 'mr' else []
+        reminder = [SystemMessage(LANGUAGE_REMINDERS[language])] if language in LANGUAGE_REMINDERS else []
         try:
             message = await model.ainvoke([SystemMessage(system_prompt(profile)), *messages, *reminder])
         except openai.APITimeoutError as exc:

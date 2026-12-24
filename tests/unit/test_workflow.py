@@ -11,9 +11,9 @@ from app.agents.scheme_agent import SchemeAgent
 from app.config import HISTORY_MESSAGES, MAX_TOOL_ROUNDS
 from app.exceptions.errors import ContentBlockedError, LLMUnavailableError, RequestTimeoutError, SessionBusyError, SessionNotFoundError
 from app.prompts.agent import FALLBACK_REPLY, MARATHI_CORRECTION, MARATHI_REMINDER
-from app.tools.toolset import ToolResults
+from app.tools.toolset import Context, ToolResults
 from app.workflows.chat import ChatService
-from app.workflows.graph import build_graph, in_marathi_script
+from app.workflows.graph import _MORE_RE, build_graph, in_marathi_script, reply_language
 from tests.helpers import ScriptedModel
 
 URL = 'https://a.gov.in/pmegp'
@@ -23,11 +23,13 @@ REQUEST = httpx2.Request('POST', 'https://unit-test.openai.azure.com/')
 class FakeToolset:
     def __init__(self):
         self.languages = []
+        self.contexts = []
 
-    async def run(self, calls, profile, language):
+    async def run(self, calls, profile, language, context=Context()):
         self.languages.append(language)
+        self.contexts.append(context)
         messages = [ToolMessage(f'{{"url":"{URL}/form"}}', tool_call_id=call['id']) for call in calls]
-        return ToolResults(messages, {**profile, 'age': 30}, {'203': {'name': 'PMEGP', 'url': URL}})
+        return ToolResults(messages, {**profile, 'age': 30}, {'203': {'name': 'PMEGP', 'url': URL}}, {'query': 'loan'})
 
 
 def call():
@@ -59,6 +61,20 @@ def test_reply_with_sources_and_memory():
         await chat.delete(session_id)
         with pytest.raises(SessionNotFoundError):
             await chat.history(session_id)
+
+    asyncio.run(run())
+
+
+def test_tools_know_what_was_shown_even_after_a_long_conversation():
+    async def run():
+        fillers = [AIMessage('ok') for _ in range(HISTORY_MESSAGES)]
+        chat, _, toolset = service(call(), AIMessage('See [#203]'), *fillers, call(), AIMessage('None left'))
+        await talk(chat, 'a loan', *['hi, not [#7]'] * HISTORY_MESSAGES, 'any more like #8?')
+        assert toolset.contexts == [
+            Context(known=frozenset()),
+            # IDs typed by the user do not count as shown.
+            Context(frozenset({203}), frozenset({203, 8}), {'query': 'loan'}, wants_more=True),
+        ]
 
     asyncio.run(run())
 
@@ -167,6 +183,26 @@ def test_english_reply_to_marathi_is_corrected_once():
 def test_script_check():
     assert in_marathi_script('PMEGP (Employment Generation Programme) ही योजना तुमच्यासाठी योग्य आहे. https://a.gov.in/long-link')
     assert not in_marathi_script('This scheme (योजना) gives a subsidy on bank loans for new businesses.')
+
+
+@pytest.mark.parametrize('message,language', [
+    ('Mazya mulila college sathi scholarship pahije', 'mr-Latn'), ('Ajun yojana aahet ka?', 'mr-Latn'),
+    ('PMEGP madhe kiti subsidy milte?', 'mr-Latn'), ('Which yojana is for farmers?', 'en'),
+    ('Mujhe loan chahiye, kaunsi yojana hai?', 'en'), ('मला कर्ज हवे', 'mr'),
+])
+def test_reply_language(message, language):
+    assert reply_language(message) == language
+
+
+@pytest.mark.parametrize('message,more', [
+    ('Are there any other schemes?', True), ('Show me more, but only central ones.', True), ('Any more?', True),
+    ('I am 45 and belong to a Scheduled Caste. Any others?', True), ('आणखी काही योजना आहेत का?', True),
+    ('अजून योजना दाखवा', True), ('Ajun yojana aahet ka?', True), ('Other loan schemes please', True),
+    ('Tell me more about the first one', False), ('Show me more details', False), ('I own more than 2 acres', False),
+    ('Loans for Other Backward Classes', False), ('मला आणखी माहिती हवी', False), ('मी अजून अर्ज केला नाही', False),
+])
+def test_requests_for_other_schemes_are_recognized(message, more):
+    assert bool(_MORE_RE.search(message)) is more
 
 
 def test_blocked_message_is_forgotten():

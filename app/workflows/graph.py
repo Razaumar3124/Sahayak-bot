@@ -11,8 +11,22 @@ from langgraph.graph.message import add_messages
 from app.agents.scheme_agent import SchemeAgent
 from app.config import HISTORY_MESSAGES, MAX_REMEMBERED_SCHEMES, MAX_TOOL_ROUNDS
 from app.prompts.agent import EMPTY_REPLY_CORRECTION, FALLBACK_REPLY, MARATHI_CORRECTION, citation_correction
-from app.tools.toolset import Toolset
+from app.tools.toolset import Context, Toolset
 from app.workflows import citations
+
+# Common words that neither English nor Hindi uses. Two of them mark a message as Marathi.
+_ROMAN_MARATHI_RE = re.compile(
+    r'\b(?:mala|mazya|majhya|mazi|majhi|maza|majha|aahe|aahet|ahe|ahet|pahije|sathi|saathi|madhe|madhye|kiti|konti|'
+    r'konta|kontya|kay|nahi|ajun|aankhi|milte|milel|milnar|tyasathi|karaycha|havi|hava|mulila|mulala|aamhi|tumhi)\b'
+)
+# Requests for other schemes. Must not match "tell me more about ...", which concerns a scheme already shown.
+_MORE_RE = re.compile(
+    r'\b(?:any|some|show(?: me)?) (?:more|others?)\b(?! (?:about|details?|info\w*|documents?))'
+    r'|\b(?:other|more|another|additional|different) (?:\w+ ){0,2}(?:schemes?|scholarships?|loans?|options?|yojanas?)\b'
+    r'|\b(?:ajun|aankhi|anakhi|itar|dusrya) (?:\w+ )?yojana'
+    r'|(?:आणखी|अजून|इतर|दुसऱ्या)\s+(?:\S+\s+)?योजना',
+    re.IGNORECASE,
+)
 
 
 class State(TypedDict, total=False):
@@ -20,6 +34,7 @@ class State(TypedDict, total=False):
     messages: Annotated[list[AnyMessage], add_messages]  # User messages and final replies only.
     profile: dict[str, Any]
     schemes: dict[str, dict[str, Any]]  # ID -> name and URL of schemes the tools returned.
+    last_search: dict[str, Any] | None  # What "show more" continues, even after the question left the history.
     # Reset for every user message.
     steps: list[AnyMessage]  # Tool calls and results, which are large and only useful once.
     rounds: int
@@ -33,6 +48,13 @@ def new_turn(message: HumanMessage) -> State:
 def message_language(message: str) -> str:
     """Which stored text to show. Marathi typed in English letters gets English text; the model still replies in kind."""
     return 'mr' if re.search(r'[\u0900-\u097F]', message) else 'en'
+
+
+def reply_language(message: str) -> str:
+    """Like `message_language`, but `mr-Latn` for Marathi typed in English letters."""
+    if message_language(message) == 'en' and len(set(_ROMAN_MARATHI_RE.findall(message.lower()))) >= 2:
+        return 'mr-Latn'
+    return message_language(message)
 
 
 def in_marathi_script(reply: str) -> bool:
@@ -49,19 +71,31 @@ def recent_history(messages: list[AnyMessage]) -> list[AnyMessage]:
     return recent
 
 
+def tool_context(state: State) -> Context:
+    question = state['messages'][-1].text
+    replies = '\n'.join(message.text for message in state['messages'] if isinstance(message, AIMessage))
+    shown = frozenset(map(int, citations.cited_ids(replies)))
+    typed = map(int, re.findall(r'#(\d{1,9})\b', question))  # The user may name a scheme by its ID.
+    return Context(
+        shown=shown, known=shown.union(map(int, state.get('schemes', {})), typed), last_search=state.get('last_search'),
+        wants_more=bool(_MORE_RE.search(question)),
+    )
+
+
 def build_graph(agent: SchemeAgent, toolset: Toolset, checkpointer: BaseCheckpointSaver):
     async def call_agent(state: State) -> State:
         reply = await agent.reply(
             [*recent_history(state['messages']), *state['steps']],
             state.get('profile', {}),
             allow_tools=state['rounds'] < MAX_TOOL_ROUNDS,
-            language=message_language(state['messages'][-1].text),
+            language=reply_language(state['messages'][-1].text),
         )
         return {'steps': [*state['steps'], reply]}
 
     async def call_tools(state: State) -> State:
         results = await toolset.run(
-            state['steps'][-1].tool_calls, state.get('profile', {}), message_language(state['messages'][-1].text)
+            state['steps'][-1].tool_calls, state.get('profile', {}), message_language(state['messages'][-1].text),
+            tool_context(state),
         )
         # Newest last, so the oldest ones are forgotten first.
         schemes = {key: value for key, value in state.get('schemes', {}).items() if key not in results.schemes}
@@ -70,6 +104,7 @@ def build_graph(agent: SchemeAgent, toolset: Toolset, checkpointer: BaseCheckpoi
             'steps': [*state['steps'], *results.messages],
             'profile': results.profile,
             'schemes': dict(remembered),
+            'last_search': results.last_search,
             'rounds': state['rounds'] + 1,
         }
 

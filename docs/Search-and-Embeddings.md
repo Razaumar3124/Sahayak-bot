@@ -90,7 +90,7 @@ flowchart TD
     K --> M
     M --> D[Keep one row per scheme]
     D --> E[Eligibility check]
-    E --> P[Government priority ranking]
+    E --> P[Relevance plus local bonus]
     P --> A[Final schemes]
 ```
 
@@ -98,13 +98,14 @@ flowchart TD
 | --- | --- |
 | Merging | Reciprocal Rank Fusion: combines rank positions, so the two score types need not match. The top-20 size is a starting value to tune |
 | Status | Hide `inactive` schemes and any rejected in review |
+| Other states | Hide schemes recorded only for states other than Maharashtra. Keep those with no state recorded |
 | District | For ZP schemes, match `implementing_district`. Always keep schemes where it is empty |
 | Unknown coverage | Keep the scheme and tell the user the area is not confirmed |
 | Category and beneficiary | Use to improve ranking, not to exclude, until labels are standardized |
 | English keywords | PostgreSQL `english` configuration |
 | Marathi keywords | PostgreSQL `simple` configuration. PostgreSQL [lists Hindi but not Marathi](https://www.postgresql.org/docs/current/textsearch-dictionaries.html) |
 | Marathi question | The agent writes the search in English for both vector and keyword search. This avoids the model's weakest case (73.0 against 94.8) and needs no change when Marathi arrives, because every Marathi row belongs to an English scheme |
-| Several keywords | Joined with OR. Requiring every word would miss most schemes |
+| Several keywords | Any may match, because requiring every word would miss most schemes. Rare words count more, so "PMEGP" outweighs "subsidy" |
 | Incomplete schemes | The 113 rows with neither eligibility rules nor benefits are hidden from search |
 | Reranking model | Not now. Add only if tests show poor ordering |
 

@@ -1,8 +1,9 @@
 """What the model sees: tool names, descriptions and arguments. Kept short because it is sent with every call."""
 
+import re
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.config import MAX_DETAIL_SCHEMES
 from app.retrieval.details import Section
@@ -10,12 +11,17 @@ from app.schemas.profile import FactName
 
 
 class SearchSchemes(BaseModel):
-    """Find government schemes. Returns short summaries with IDs."""
+    """Find government schemes. Returns IDs with benefits and main conditions."""
 
     model_config = ConfigDict(title='search_schemes')
 
-    query: str = Field(min_length=2, max_length=300, description=(
-        'Three to six English key terms: need, beneficiary and sector, such as "farmer drip irrigation subsidy"'
+    query: str | None = Field(None, min_length=2, max_length=300, description=(
+        'Three to six English key terms: need, beneficiary and sector, such as "farmer drip irrigation subsidy". '
+        'Required unless more=true'
+    ))
+    more: bool = Field(False, description=(
+        'True when the user wants other or additional schemes. Repeats the last search without those already shown; '
+        'pass only what the user changed'
     ))
     personalized: bool = Field(
         False, description="True to recommend for this user: checks eligibility against saved facts and drops failures"
@@ -24,6 +30,14 @@ class SearchSchemes(BaseModel):
     government_level: Literal['zilla_parishad', 'mahamandal', 'state', 'central'] | None = Field(
         None, description='Only if the user asks for one level'
     )
+
+    @model_validator(mode='after')
+    def _query_in_english(self) -> 'SearchSchemes':
+        if self.query and re.search(r'[\u0900-\u097F]', self.query):
+            if not self.more:
+                raise ValueError('query must be in English, because the search text is English; translate it')
+            self.query = None  # The last search was in English and can be repeated without asking the model again.
+        return self
 
 
 class GetSchemeDetails(BaseModel):
